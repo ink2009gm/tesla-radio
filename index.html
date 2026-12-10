@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>🚗 드라이브 라디오 · 플레이리스트</title>
+  <title>🚗 모델Y 드라이브 홈</title>
   <style>
     :root {
       --bg: #0c0f14;
@@ -13,9 +13,12 @@
       --text: #f3f5f8;
       --muted: #98a2b3;
       --accent-radio: #ff5a36;
+      --accent-econ: #06b6d4;
       --accent-yt1: #3b82f6;
       --accent-yt2: #f59e0b;
       --accent-yt3: #10b981;
+      --accent-netflix: #e50914;
+      --accent-map: #8b5cf6;
       --radius: 20px;
     }
 
@@ -45,9 +48,9 @@
     }
 
     .wrap {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 18px calc(32px + env(safe-area-inset-bottom));
+      padding: 24px 18px calc(36px + env(safe-area-inset-bottom));
     }
 
     header {
@@ -55,7 +58,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
@@ -102,6 +105,19 @@
       white-space: nowrap;
     }
 
+    .section-title {
+      margin: 28px 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -110,11 +126,11 @@
 
     @media (min-width: 700px) {
       .wrap {
-        padding: 32px 28px calc(40px + env(safe-area-inset-bottom));
+        padding: 32px 28px calc(44px + env(safe-area-inset-bottom));
       }
       .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+        gap: 18px;
       }
     }
 
@@ -122,17 +138,22 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      padding: 24px;
+      gap: 16px;
+      padding: 22px 24px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       text-decoration: none;
       color: inherit;
       transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
-      min-height: 180px;
+      min-height: 164px;
       position: relative;
       overflow: hidden;
+    }
+
+    .card.compact {
+      min-height: 132px;
+      gap: 12px;
     }
 
     .card:hover {
@@ -167,6 +188,11 @@
       color: var(--accent-radio);
     }
 
+    .tag-econ {
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--accent-econ);
+    }
+
     .tag-yt1 {
       background: rgba(59, 130, 246, 0.14);
       color: var(--accent-yt1);
@@ -182,6 +208,16 @@
       color: var(--accent-yt3);
     }
 
+    .tag-netflix {
+      background: rgba(229, 9, 20, 0.16);
+      color: var(--accent-netflix);
+    }
+
+    .tag-map {
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--accent-map);
+    }
+
     .dot-live {
       width: 8px;
       height: 8px;
@@ -190,8 +226,8 @@
     }
 
     .play-circle {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
@@ -201,8 +237,8 @@
     }
 
     .card-body h2 {
-      margin: 0 0 8px;
-      font-size: 21px;
+      margin: 0 0 6px;
+      font-size: 20px;
       font-weight: 700;
       line-height: 1.3;
       letter-spacing: -0.02em;
@@ -219,7 +255,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       font-size: 13px;
       color: var(--muted);
@@ -231,7 +267,7 @@
     }
 
     footer {
-      margin-top: 24px;
+      margin-top: 28px;
       text-align: center;
       font-size: 13px;
       color: var(--muted);
@@ -253,15 +289,16 @@
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">드라이브 라디오 &amp; 플레이리스트</h1>
-          <p class="brand-sub">원하는 채널을 누르면 바로 열려 재생됩니다</p>
+          <h1 class="brand-title">모델Y 드라이브 홈</h1>
+          <p class="brand-sub">원하는 채널이나 장소를 누르면 바로 열립니다</p>
         </div>
       </div>
-      <div class="clock-pill" id="lastPicked">4개 채널</div>
+      <div class="clock-pill" id="lastPicked">10개 바로가기</div>
     </header>
 
+    <h2 class="section-title">라디오 · 경제 · 음악</h2>
     <main class="grid">
-      <a class="card" href="https://miniwebapp.imbc.com" target="_blank" rel="noopener noreferrer" data-name="MBC 스마트라디오 mini">
+      <a class="card" href="https://miniwebapp.imbc.com" data-name="MBC 스마트라디오 mini">
         <div class="card-top">
           <span class="tag tag-radio"><span class="dot-live"></span>실시간 라디오</span>
           <span class="play-circle" aria-hidden="true">
@@ -270,7 +307,7 @@
         </div>
         <div class="card-body">
           <h2>MBC 스마트라디오 mini</h2>
-          <p>FM4U 선택 시 실시간 생방송을 웹에서 끊김 없이 바로 들을 수 있어요.</p>
+          <p>FM4U·표준FM 실시간 생방송을 웹에서 바로 들을 수 있어요.</p>
         </div>
         <div class="card-foot">
           <span>miniwebapp.imbc.com</span>
@@ -278,7 +315,24 @@
         </div>
       </a>
 
-      <a class="card" href="https://www.youtube.com/watch?v=GGyRk5Sm0SY" target="_blank" rel="noopener noreferrer" data-name="90~2000년대 인기 가요 110곡">
+      <a class="card" href="https://miniwebapp.imbc.com/index?service=podcast&program=1000671100000100000" data-name="손에 잡히는 경제">
+        <div class="card-top">
+          <span class="tag tag-econ">경제 라디오 · 다시듣기</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>이진우의 손에 잡히는 경제</h2>
+          <p>손경제·손경제 플러스 최신 방송을 바로 골라 들을 수 있어요.</p>
+        </div>
+        <div class="card-foot">
+          <span>MBC 팟캐스트</span>
+          <strong>바로 듣기 →</strong>
+        </div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/watch?v=GGyRk5Sm0SY" data-name="90~2000년대 인기 가요 110곡">
         <div class="card-top">
           <span class="tag tag-yt1">유튜브 · 110곡</span>
           <span class="play-circle" aria-hidden="true">
@@ -287,7 +341,7 @@
         </div>
         <div class="card-body">
           <h2>90~2000년대 인기 가요 110곡</h2>
-          <p>장거리 주행에 맞춰 쭉 틀어 두기 좋은 90~2000년대 대표 가요 모음</p>
+          <p>장거리 주행에 맞춰 쭉 틀어 두기 좋은 대표 가요 모음</p>
         </div>
         <div class="card-foot">
           <span>YouTube 연속 재생</span>
@@ -295,7 +349,7 @@
         </div>
       </a>
 
-      <a class="card" href="https://www.youtube.com/watch?v=watc7rQR2qc" target="_blank" rel="noopener noreferrer" data-name="8090 발라드 명곡 40곡">
+      <a class="card" href="https://www.youtube.com/watch?v=watc7rQR2qc" data-name="8090 발라드 명곡 40곡">
         <div class="card-top">
           <span class="tag tag-yt2">유튜브 · 약 2시간 50분</span>
           <span class="play-circle" aria-hidden="true">
@@ -312,26 +366,117 @@
         </div>
       </a>
 
-      <a class="card" href="https://www.youtube.com/watch?v=VwVrzo2uhco" target="_blank" rel="noopener noreferrer" data-name="DJ 하세가와 요헤이 시티팝·디스코 믹스">
+      <a class="card" href="https://www.youtube.com/watch?v=VwVrzo2uhco" data-name="TBS DJ SHOW 9595 · 시티팝">
         <div class="card-top">
-          <span class="tag tag-yt3">유튜브 · 믹스셋</span>
+          <span class="tag tag-yt3">유튜브 · 1시간 35분</span>
           <span class="play-circle" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </span>
         </div>
         <div class="card-body">
-          <h2>DJ 하세가와 요헤이 시티팝·디스코 믹스</h2>
-          <p>밤 드라이브에 어울리는 시티팝과 디스코 디제잉 믹스</p>
+          <h2>시티팝 선곡 (Feat. 하세가와 요헤이)</h2>
+          <p>밤 드라이브에 어울리는 TBS 라디오 시티팝 특집 방송</p>
         </div>
         <div class="card-foot">
-          <span>YouTube 믹스 재생</span>
+          <span>YouTube 재생</span>
           <strong>바로 켜기 →</strong>
         </div>
       </a>
     </main>
 
+    <h2 class="section-title">영상 · OTT</h2>
+    <section class="grid">
+      <a class="card compact" href="https://www.netflix.com" data-name="넷플릭스">
+        <div class="card-top">
+          <span class="tag tag-netflix">OTT</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>넷플릭스 (Netflix)</h2>
+          <p>정차·충전 중 바로 실행하기</p>
+        </div>
+        <div class="card-foot">
+          <span>netflix.com</span>
+          <strong>열기 →</strong>
+        </div>
+      </a>
+    </section>
+
+    <h2 class="section-title">자주 가는 곳</h2>
+    <section class="grid">
+      <a class="card compact" href="https://maps.google.com/?cid=9896157549006303977" data-name="집 (여수 소호동)">
+        <div class="card-top">
+          <span class="tag tag-map">집</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>집 (여수 소호동)</h2>
+          <p>전남 여수시 소호동</p>
+        </div>
+        <div class="card-foot">
+          <span>Google 지도</span>
+          <strong>위치 보기 →</strong>
+        </div>
+      </a>
+
+      <a class="card compact" href="https://maps.google.com/?cid=13733100464750549771" data-name="GS칼텍스 여수2공장">
+        <div class="card-top">
+          <span class="tag tag-map">회사</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>GS칼텍스 여수2공장</h2>
+          <p>전남 여수시 산단중앙로 669</p>
+        </div>
+        <div class="card-foot">
+          <span>Google 지도</span>
+          <strong>위치 보기 →</strong>
+        </div>
+      </a>
+
+      <a class="card compact" href="https://maps.google.com/?cid=7395474836229774844" data-name="여수한영고등학교">
+        <div class="card-top">
+          <span class="tag tag-map">학교</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>여수한영고등학교</h2>
+          <p>전남 여수시 장군산길 18-43</p>
+        </div>
+        <div class="card-foot">
+          <span>Google 지도</span>
+          <strong>위치 보기 →</strong>
+        </div>
+      </a>
+
+      <a class="card compact" href="https://maps.google.com/?cid=359619945570733942" data-name="여도초등학교">
+        <div class="card-top">
+          <span class="tag tag-map">학교</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>여도초등학교</h2>
+          <p>전남 여수시 상암로 7</p>
+        </div>
+        <div class="card-foot">
+          <span>Google 지도</span>
+          <strong>위치 보기 →</strong>
+        </div>
+      </a>
+    </section>
+
     <footer>
-      테슬라 브라우저에서는 북마크(별 아이콘)로 저장해 두면 다음부터 한 번에 열 수 있어요.
+      테슬라 브라우저에서 뒤로 가기(◀)를 누르면 이 화면으로 바로 돌아옵니다.
     </footer>
   </div>
 
