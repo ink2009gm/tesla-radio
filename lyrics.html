@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="ko" data-lyric-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0f14" />
+  <title>🎵 모델Y 싱크 가사</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #151a23;
+      --surface-2: #1c222e;
+      --inset: #0a0e14;
+      --border: #252c3b;
+      --text: #f3f5f8;
+      --muted: #98a2b3;
+      --dim: #6b7485;
+      --accent: #f472b6;
+      --accent-2: #a78bfa;
+      --accent-soft: rgba(244, 114, 182, 0.14);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --radius: 20px;
+      --lyric-size: clamp(22px, 2.6vw, 34px);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    html[data-lyric-size="sm"] { --lyric-size: clamp(18px, 2.0vw, 26px); }
+    html[data-lyric-size="md"] { --lyric-size: clamp(22px, 2.6vw, 34px); }
+    html[data-lyric-size="lg"] { --lyric-size: clamp(28px, 3.4vw, 46px); }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      min-height: 100dvh;
+    }
+
+    body {
+      background:
+        radial-gradient(1100px 480px at 50% -140px, rgba(244, 114, 182, 0.10), transparent 62%),
+        var(--bg);
+    }
+
+    button, input { font-family: inherit; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 18px calc(44px + env(safe-area-inset-bottom));
+    }
+
+    /* ── 상단 헤더 ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .back-btn:active { transform: scale(0.97); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f472b6, #a78bfa);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.28);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .mode-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f9a8d4;
+      background: var(--accent-soft);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: normal;
+      max-width: 100%;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .mode-pill.on {
+      color: #6ee7b7;
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .mode-pill.sleep {
+      color: #93c5fd;
+      background: rgba(96, 165, 250, 0.12);
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+
+    .mode-pill.err {
+      color: #fca5a5;
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    /* ── 공용 버튼 ── */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      min-height: 60px;
+      padding: 0 20px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #f472b6, #a78bfa);
+      color: #1a0b22;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(244, 114, 182, 0.25);
+    }
+
+    .btn.small {
+      min-height: 50px;
+      font-size: 15px;
+      padding: 0 16px;
+      border-radius: 13px;
+    }
+
+    /* ── Tesla 자동 연동 설정 패널 ── */
+    .tesla-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .tesla-panel summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      min-height: 56px;
+    }
+
+    .tesla-panel summary::-webkit-details-marker { display: none; }
+    .tesla-panel[open] summary { border-bottom: 1px solid var(--border); }
+
+    .tp-title { font-weight: 800; font-size: 16px; }
+    .tp-state { font-size: 13px; color: var(--muted); }
+
+    .tp-body {
+      padding: 16px 18px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .tp-body p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .tp-body p strong { color: var(--text); }
+
+    .tp-conn {
+      font-weight: 700;
+      color: var(--muted) !important;
+    }
+
+    .tp-conn::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warn);
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .field input {
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0e131b;
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 16px;
+      font-family: var(--mono);
+    }
+
+    .field input::placeholder { color: var(--dim); font-family: inherit; }
+    .field input:focus { outline: 2px solid rgba(244, 114, 182, 0.6); outline-offset: 1px; }
+
+    .field select {
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0e131b;
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .field select:focus { outline: 2px solid rgba(244, 114, 182, 0.6); outline-offset: 1px; }
+
+    .tp-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .tp-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tp-msg { font-size: 14px; font-weight: 700; }
+    .tp-msg.ok { color: var(--ok); }
+    .tp-msg.err { color: #fca5a5; }
+
+    .tp-body .tp-notice {
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--muted);
+    }
+    .tp-body .tp-token {
+      font-size: 13px;
+      color: var(--dim);
+      font-family: var(--mono);
+      word-break: break-all;
+    }
+
+    /* ── 검색 ── */
+    .search-form { display: flex; gap: 10px; }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      height: 62px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 18px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .search-input::placeholder { color: var(--dim); font-weight: 500; font-size: 17px; }
+    .search-input:focus { outline: 2px solid rgba(244, 114, 182, 0.65); outline-offset: 1px; }
+
+    .search-form .btn {
+      height: 62px;
+      min-width: 108px;
+      font-size: 19px;
+    }
+
+    /* ── 빠른 시작 애창곡 ── */
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .fav-chip {
+      appearance: none;
+      min-height: 58px;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .fav-chip:active { transform: scale(0.98); }
+
+    .fav-chip.active {
+      border-color: rgba(244, 114, 182, 0.7);
+      background: var(--accent-soft);
+    }
+
+    .fav-chip .ico { font-size: 20px; flex-shrink: 0; }
+
+    .fav-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .fav-artist { font-size: 12px; font-weight: 700; color: #f9a8d4; }
+    .fav-title { font-size: 16px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+
+    /* ── 상태 / 결과 ── */
+    #searchStatus {
+      margin: 16px 0 8px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #searchStatus.error { color: #fca5a5; }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .results-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .results-box summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 18px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .results-box summary::-webkit-details-marker { display: none; }
+    .results-box[open] summary { border-bottom: 1px solid var(--border); }
+
+    .sum-title { font-weight: 800; font-size: 16px; }
+    .sum-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    .results-list {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    .result {
+      appearance: none;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      min-height: 68px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #10151e;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .result:active { transform: scale(0.99); }
+    .result:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .result.selected {
+      border-color: rgba(244, 114, 182, 0.7);
+      background: rgba(244, 114, 182, 0.08);
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    .badge.sync { background: rgba(16, 185, 129, 0.16); color: var(--ok); }
+    .badge.plain { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .badge.none { background: rgba(152, 162, 179, 0.12); color: var(--muted); }
+
+    .r-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .r-title { font-size: 17px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+    .r-sub { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    .r-dur { font-size: 14px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+
+    .empty {
+      margin-top: 12px;
+      padding: 22px 20px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .empty strong { color: var(--text); font-size: 16px; }
+    .empty p { margin: 0; }
+    .empty p + p { margin-top: 8px; white-space: pre-line; }
+
+    /* ── 플레이어 ── */
+    .player {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .now-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .now-title {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .now-meta {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .lyrics-box {
+      position: relative;
+      height: clamp(300px, 50vh, 560px);
+      overflow-y: auto;
+      border-radius: 18px;
+      background: var(--inset);
+      border: 1px solid var(--border);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #2a3344 transparent;
+    }
+
+    .lyrics-inner { position: relative; padding: 0 18px; }
+
+    .lyrics-inner::before,
+    .lyrics-inner::after {
+      content: "";
+      display: block;
+      height: 25vh;
+    }
+
+    .line {
+      display: block;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      margin: 0;
+      color: var(--muted);
+      opacity: 0.42;
+      font-family: inherit;
+      font-size: var(--lyric-size);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      text-align: center;
+      padding: 10px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .line.near { opacity: 0.68; }
+
+    .line.active {
+      opacity: 1;
+      color: #ffffff;
+      font-weight: 900;
+      transform: scale(1.05);
+      text-shadow: 0 0 26px rgba(244, 114, 182, 0.5);
+    }
+
+    .line:active { background: rgba(255, 255, 255, 0.05); }
+
+    .player.plain .line {
+      opacity: 0.92;
+      cursor: default;
+      font-weight: 700;
+      transform: none;
+      text-shadow: none;
+      padding: 7px 10px;
+    }
+
+    .player.plain .line:active { background: transparent; }
+
+    .lyrics-note {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--warn);
+      font-weight: 600;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time {
+      min-width: 58px;
+      text-align: center;
+      font-size: 16px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .seek {
+      flex: 1;
+      min-width: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      height: 34px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .seek:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .seek::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f472b6 var(--pct, 0%), #2a3344 var(--pct, 0%));
+    }
+
+    .seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      margin-top: -11px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      border: 3px solid var(--accent);
+    }
+
+    .seek::-moz-range-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #2a3344;
+    }
+
+    .seek::-moz-range-progress {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .seek::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-group.grow { flex: 1; min-width: 250px; }
+    .ctrl-group.grow .btn { flex: 1; }
+
+    #btnPlay { font-size: 21px; min-height: 66px; }
+
+    .offset-val {
+      min-width: 78px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+      font-family: var(--mono);
+      color: #f9a8d4;
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #10151e;
+    }
+
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      min-height: 60px;
+      padding: 0 18px;
+      cursor: pointer;
+    }
+
+    .seg button + button { border-left: 1px solid var(--border); }
+    .seg button.on { background: rgba(244, 114, 182, 0.2); color: #ffffff; }
+
+    .hint-line {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .hint-line strong { color: var(--text); }
+
+    /* ── 최근 재생/검색 ── */
+    .recent {
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .recent-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      appearance: none;
+      min-height: 48px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .chip:active { transform: scale(0.97); }
+    .chip .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .foot {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+
+    /* ── 토스트 ── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 20px);
+      background: #1c2432;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 14px 14px calc(36px + env(safe-area-inset-bottom)); }
+      .brand-title { font-size: 21px; }
+      .brand-sub { font-size: 12px; }
+      .search-input { font-size: 17px; height: 58px; }
+      .search-input::placeholder { font-size: 15px; }
+      .search-form .btn { height: 58px; min-width: 84px; font-size: 17px; padding: 0 16px; }
+      .btn { font-size: 16px; min-height: 56px; padding: 0 14px; }
+      #btnPlay { font-size: 19px; }
+      .now-title { font-size: 21px; }
+      .player { padding: 14px; border-radius: 18px; }
+      .lyrics-box { height: clamp(260px, 46vh, 480px); }
+      .lyrics-inner { padding: 0 10px; }
+      .line { padding: 9px 6px; }
+      .seg button { padding: 0 13px; min-height: 56px; font-size: 15px; }
+      .offset-val { min-width: 66px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="back-btn" href="index.html" aria-label="드라이브 홈으로 돌아가기">← 홈</a>
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V6l10-2v12" />
+            <circle cx="6.5" cy="18" r="2.5" />
+            <circle cx="16.5" cy="16" r="2.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">모델Y 싱크 가사</h1>
+          <p class="brand-sub">LRCLIB 무료 가사 · 듣는 노래 가사를 시간에 맞춰 크게</p>
+        </div>
+      </div>
+      <div class="mode-pill" id="modePill">수동 검색 모드</div>
+    </header>
+
+    <details class="tesla-panel" id="teslaPanel">
+      <summary>
+        <span class="tp-title">⚡ Tesla 자동 연동 설정</span>
+        <span class="tp-state" id="teslaState">수동 검색 모드 · Tesla 로그인 전</span>
+      </summary>
+      <div class="tp-body">
+        <p class="tp-conn" id="teslaConnectState">연결 상태: Tesla 로그인 전 — 아래 [🔑 Tesla로 로그인]을 누르면 차량이 재생 중인 곡을 자동으로 받아 가사를 띄웁니다</p>
+        <p>차량에서 Spotify 등으로 곡을 재생하면 <strong>현재 곡(제목·가수·재생 시점)</strong>을 Vercel 중계 서버를 통해 15초마다 확인해, 싱크 가사를 자동으로 찾아 현재 소절부터 맞춰 보여줍니다. 수동 검색과 애창곡 버튼도 그대로 쓸 수 있어요.</p>
+        <label class="field" for="teslaProxy">Vercel 중계 서버 URL
+          <input id="teslaProxy" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://tesla-lyrics-kappa.vercel.app" />
+        </label>
+        <label class="field" for="teslaClient">Tesla Developer OAuth Client ID (기본값 사용 권장)
+          <input id="teslaClient" type="text" autocomplete="off" spellcheck="false" placeholder="c03e6e49-f2c1-4d12-a133-97415cae1b10" />
+        </label>
+        <div class="tp-actions">
+          <button class="btn small" type="button" id="saveTesla">설정 저장</button>
+          <button class="btn small" type="button" id="clearTesla">설정 지우기</button>
+        </div>
+        <div class="tp-grid">
+          <label class="field" for="teslaPollSelect">폴링 간격 (차량 재생 곡 확인 주기)
+            <select id="teslaPollSelect">
+              <option value="10">10초 (빠름 · 크레딧 더 사용)</option>
+              <option value="15" selected>15초 (권장 · 기본)</option>
+              <option value="20">20초</option>
+              <option value="30">30초 (절약)</option>
+            </select>
+          </label>
+        </div>
+        <p class="tp-notice">💡 <strong>월 $10 무료 크레딧 보호</strong>: 차가 자고 있으면 깨우지 않음, 백그라운드 탭에서는 자동 일시정지. 차량이 <code>online</code>일 때만 재생 정보를 확인합니다.</p>
+        <div class="tp-actions">
+          <button class="btn small primary" type="button" id="teslaLogin">🔑 Tesla로 로그인</button>
+          <button class="btn small" type="button" id="teslaAutoBtn">▶ 자동 연동 켜기</button>
+          <button class="btn small" type="button" id="teslaLogout">연동 해제(토큰 삭제)</button>
+        </div>
+        <p class="tp-token" id="teslaTokenInfo">토큰: 없음</p>
+        <p class="tp-msg" id="teslaMsg"></p>
+        <p>입력값과 Tesla 토큰은 <strong>이 차량 브라우저(localStorage)에만</strong> 저장되며, 토큰 교환은 Vercel 중계 서버가 대신합니다(Client Secret은 서버 환경변수에만 있음).</p>
+      </div>
+    </details>
+
+    <form class="search-form" id="searchForm" autocomplete="off" role="search">
+      <input class="search-input" id="searchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="곡명 또는 가수 (예: 폴킴 사랑하는 당신께)" aria-label="곡 검색" />
+      <button class="btn primary" type="submit" id="btnSearch">검색</button>
+    </form>
+
+    <div class="fav-grid" id="favGrid" aria-label="빠른 시작 애창곡"></div>
+
+    <div id="searchStatus" role="status" aria-live="polite" hidden></div>
+
+    <details class="results-box" id="resultsBox" hidden>
+      <summary>
+        <span class="sum-title" id="resultsSummary">검색 결과</span>
+        <span class="sum-sub" id="resultsSub"></span>
+      </summary>
+      <div class="results-list" id="resultsList"></div>
+    </details>
+
+    <div class="empty" id="emptyBox" hidden></div>
+
+    <section class="player" id="player" hidden aria-label="가사 플레이어">
+      <div class="now-head">
+        <div>
+          <h2 class="now-title" id="nowTitle"></h2>
+          <p class="now-meta" id="nowMeta"></p>
+        </div>
+        <span class="badge sync" id="nowBadge">SYNC · 싱크 가사</span>
+      </div>
+
+      <div class="lyrics-box" id="lyricsBox" aria-label="가사">
+        <div class="lyrics-inner" id="lyricsInner"></div>
+      </div>
+
+      <p class="lyrics-note" id="lyricsNote" hidden></p>
+
+      <div class="progress-row">
+        <span class="time" id="timeCur">0:00</span>
+        <input class="seek" id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="재생 위치" />
+        <span class="time" id="timeTotal">0:00</span>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl-group grow">
+          <button class="btn primary" id="btnPlay" type="button" aria-pressed="false">▶ 재생</button>
+          <button class="btn" id="btnRestart" type="button">↺ 처음으로</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="싱크 미세조정">
+          <button class="btn" id="btnMinus" type="button" aria-label="싱크 0.5초 늦추기">－0.5초</button>
+          <span class="offset-val" id="offsetLabel" title="가사 표시 시각 보정">+0.0초</span>
+          <button class="btn" id="btnPlus" type="button" aria-label="싱크 0.5초 당기기">＋0.5초</button>
+        </div>
+        <div class="seg" id="fontSeg" role="group" aria-label="글씨 크기">
+          <button type="button" data-size="sm">작게</button>
+          <button type="button" data-size="md" class="on">보통</button>
+          <button type="button" data-size="lg">크게</button>
+        </div>
+      </div>
+
+      <p class="hint-line" id="playerHint">Spotify에서 곡을 재생한 뒤 <strong>▶ 재생</strong>을 누르면 가사가 시간에 맞춰 넘어갑니다. 가사를 누르면 그 소절로 바로 이동해요. 가사가 늦게 넘어가면 <strong>＋0.5초</strong>, 빠르면 <strong>－0.5초</strong>로 맞추세요.</p>
+    </section>
+
+    <section class="recent" id="recentSection" hidden>
+      <div class="recent-label" id="recentSongsLabel">최근 재생</div>
+      <div class="chip-row" id="recentSongs"></div>
+      <div class="recent-label" id="recentQueriesLabel">최근 검색</div>
+      <div class="chip-row" id="recentQueries"></div>
+    </section>
+
+    <footer class="foot">
+      가사 데이터: LRCLIB (lrclib.net · 무료 · 로그인 없음) · 개인용 가사 표시 화면<br />
+      가사는 차량에서 내장 Spotify를 재생하면서 시간을 맞춰 보여줍니다.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var API_SEARCH = "https://lrclib.net/api/search?q=";
+      var API_GET = "https://lrclib.net/api/get/";
+
+      // ── Tesla Fleet API 자동 연동 상수 ──
+      var TESLA_DEFAULT_CLIENT_ID = "c03e6e49-f2c1-4d12-a133-97415cae1b10";   // 공개 Client ID (기본값)
+      var TESLA_DEFAULT_PROXY_URL = "https://tesla-lyrics-kappa.vercel.app";   // Vercel 중계 서버 URL (기본값)
+      var TESLA_AUTH_URL = "https://auth.tesla.com/oauth2/v3/authorize";
+      var TESLA_REDIRECT_URI = "https://ink2009gm.github.io/tesla-radio/lyrics.html";
+      var TESLA_SCOPE = "openid offline_access vehicle_device_data";
+      var TESLA_POLL_DEFAULT = 15;
+      var TESLA_POLL_OPTIONS = [10, 15, 20, 30];
+      var SS_OAUTH_STATE = "tesla_lyrics_oauth_state_v1";
+
+      var LS = {
+        recentSongs: "tesla_lyrics_recent_songs_v1",
+        recentQueries: "tesla_lyrics_recent_queries_v1",
+        font: "tesla_lyrics_font_v1",
+        offset: "tesla_lyrics_offset_v1",
+        teslaClient: "tesla_lyrics_tesla_client_id_v1",
+        teslaProxy: "tesla_lyrics_tesla_proxy_v1",
+        teslaToken: "tesla_lyrics_tesla_token_v1",
+        teslaPoll: "tesla_lyrics_tesla_poll_v1",
+        teslaAuto: "tesla_lyrics_tesla_auto_v1",
+        teslaVehicle: "tesla_lyrics_tesla_vehicle_v1"
+      };
+
+      // 빠른 시작 애창곡 (2026-12-25 사용자 애창곡 목록)
+      var FAVORITES = [
+        { artist: "폴킴", title: "사랑하는 당신께", query: "폴킴 사랑하는 당신께" },
+        { artist: "김필", title: "다시 사랑한다면", query: "김필 다시 사랑한다면" },
+        { artist: "우디", title: "어제보다 슬픈 오늘", query: "우디 어제보다 슬픈 오늘" },
+        { artist: "범진", title: "인사", query: "범진 인사" },
+        { artist: "로이킴", title: "그대가 있는 곳, 언제 어디든", query: "로이킴 그대가 있는 곳, 언제 어디든" },
+        { artist: "너드커넥션", title: "좋은 밤 좋은 꿈", query: "너드커넥션 좋은 밤 좋은 꿈" },
+        { artist: "엠씨더맥스", title: "어디에도", query: "엠씨더맥스 어디에도" },
+        { artist: "태연", title: "만약에", query: "태연 만약에" },
+        { artist: "버즈", title: "남자를 몰라", query: "버즈 남자를 몰라" },
+        { artist: "로이킴", title: "그때 헤어지면 돼", query: "로이킴 그때 헤어지면 돼" }
+      ];
+
+      // 한글 ↔ 영문 제목 별칭 사전 (LRCLIB 실측 기준)
+      var ALIASES = [
+        { label: "폴킴 – 사랑하는 당신께", keys: ["폴킴 사랑하는 당신께", "사랑하는 당신께", "폴킴 사랑하는당신께", "사랑하는당신께"], query: "Paul Kim Love Letter" },
+        { label: "범진 – 인사", keys: ["범진 인사", "범진인사", "인사 범진"], query: "BUMJIN A Letter" },
+        { label: "우디 – 어제보다 슬픈 오늘", keys: ["우디 어제보다 슬픈 오늘", "우디 어제보다슬픈오늘", "어제보다 슬픈 오늘", "어제보다슬픈오늘"], query: "Woody Sadder Than Yesterday" },
+        { label: "로이킴 – 그대가 있는 곳, 언제 어디든", keys: ["로이킴 그대가 있는 곳, 언제 어디든", "로이킴 그대가 있는 곳 언제 어디든", "그대가 있는 곳, 언제 어디든", "그대가 있는 곳 언제 어디든", "싱글인서울", "싱글 인 서울", "싱글인서울 ost"], query: "Roy Kim Whenever Wherever" },
+        { label: "너드커넥션 – 좋은 밤 좋은 꿈", keys: ["너드커넥션 좋은 밤 좋은 꿈", "너드커넥션 좋은밤좋은꿈", "좋은밤좋은꿈", "좋은 밤 좋은 꿈"], query: "Nerd Connection Good Night Good Dream" },
+        { label: "로이킴 – 그때 헤어지면 돼", keys: ["로이킴 그때 헤어지면 돼", "로이킴 그때헤어지면돼", "그때 헤어지면 돼", "그때헤어지면돼"], query: "Roy Kim Only Then" },
+        { label: "엠씨더맥스 – 넘쳐흘러", keys: ["엠씨더맥스 넘쳐흘러", "엠씨더맥스 넘쳐 흘러", "넘쳐흘러", "넘쳐 흘러"], query: "M.C the Max After You've Gone" }
+      ];
+
+      var state = {
+        searchToken: 0,
+        results: [],
+        usedQuery: null,
+        song: null,           // { item, lines, synced, duration }
+        elapsed: 0,
+        playStart: null,      // performance.now() - elapsed*1000 (재생 중일 때)
+        playing: false,
+        offset: 0,
+        activeIdx: -1,
+        draggingSeek: false,
+        userScrollUntil: 0,
+        lastUiSec: -1,
+        searchCache: {},
+        autoMedia: null,
+        tesla: {
+          auto: false,
+          timer: null,
+          busy: false,
+          refreshing: null,
+          trackKey: null,
+          loadedKey: null,
+          vehicleId: null,
+          online: null,
+          carState: null,
+          displayName: null,
+          lastPoll: 0,
+          lastTitle: "",
+          lastArtist: "",
+          lastStatus: "",
+          lastElapsed: 0,
+          lastDuration: 0,
+          lastToastQuery: "",
+          error: null,
+          connecting: false
+        }
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+      function delay(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+      function norm(s) {
+        return String(s == null ? "" : s).normalize("NFC").toLowerCase()
+          .replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g, "")
+          .replace(/[\s.,'’‘"“”`~!?()\[\]\-–—_·:;\/\\]+/g, "");
+      }
+
+      function cleanText(s) {
+        return String(s == null ? "" : s).normalize("NFC")
+          .replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function fmtTime(sec) {
+        sec = Math.max(0, Math.floor(Number(sec) || 0));
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function readLS(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw == null ? fallback : JSON.parse(raw);
+        } catch (e) { return fallback; }
+      }
+
+      function writeLS(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      }
+
+      // ───────────────────────────── 별칭 · 검색어 후보 ─────────────────────────────
+      var aliasIndex = [];
+      ALIASES.forEach(function (a) {
+        a.keys.forEach(function (k) { aliasIndex.push({ key: norm(k), alias: a }); });
+      });
+      aliasIndex.sort(function (a, b) { return b.key.length - a.key.length; });
+
+      function findAlias(raw) {
+        var n = norm(raw);
+        if (!n) return null;
+        for (var i = 0; i < aliasIndex.length; i++) {
+          var k = aliasIndex[i].key;
+          if (k && (n === k || n.indexOf(k) !== -1)) return aliasIndex[i].alias;
+        }
+        return null;
+      }
+
+      function stripPunct(s) {
+        return String(s).replace(/[,.·'’‘"“”`~!?()\[\]\-_]/g, " ").replace(/\s+/g, " ").trim();
+      }
+
+      // 1차(입력 그대로) → 별칭(영문 제목) → 가수 빼고 제목만 → 문장부호 정리 → 공백 제거 순으로 재검색 후보 생성
+      function buildCandidates(raw) {
+        var list = [], seen = {};
+        function push(q, why) {
+          q = String(q || "").replace(/\s+/g, " ").trim();
+          if (!q) return;
+          var k = norm(q);
+          if (!k || seen[k]) return;
+          seen[k] = true;
+          list.push({ q: q, why: why });
+        }
+        var base = String(raw || "").replace(/\s+/g, " ").trim();
+        push(base, "입력한 그대로 검색");
+        var alias = findAlias(base);
+        if (alias) push(alias.query, "별칭(영문 제목)으로 자동 재검색: " + alias.label);
+        var tokens = base.split(" ").filter(Boolean);
+        if (tokens.length >= 2) push(tokens.slice(1).join(" "), "가수 이름을 빼고 제목만 재검색");
+        push(stripPunct(base), "문장부호를 정리해 재검색");
+        if (tokens.length >= 3) push(tokens.slice(0, tokens.length - 1).join(" "), "마지막 단어를 빼고 재검색");
+        push(base.replace(/\s+/g, ""), "띄어쓰기 없이 재검색");
+        return list.slice(0, 5);
+      }
+
+      // ───────────────────────────── LRCLIB 호출 ─────────────────────────────
+      function fetchJson(url, timeoutMs) {
+        return new Promise(function (resolve, reject) {
+          var xhr = new XMLHttpRequest();
+          var settled = false;
+          function fail(err) { if (settled) return; settled = true; reject(err); }
+          function ok(json) { if (settled) return; settled = true; resolve(json); }
+          xhr.open("GET", url, true);
+          xhr.timeout = timeoutMs || 15000;
+          xhr.setRequestHeader("Accept", "application/json");
+          xhr.onload = function () {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try { ok(JSON.parse(xhr.responseText)); }
+              catch (e) { var pe = new Error("JSON parse error"); pe.name = "ParseError"; fail(pe); }
+            } else {
+              var err = new Error("HTTP " + xhr.status);
+              err.status = xhr.status;
+              if (xhr.status === 429) {
+                var ra = parseInt(xhr.getResponseHeader("retry-after") || xhr.getResponseHeader("ratelimit-reset") || "", 10);
+                err.retryAfter = isNaN(ra) ? 15 : ra;
+              }
+              fail(err);
+            }
+          };
+          xhr.onerror = function () { var e = new Error("network error"); e.name = "NetworkError"; fail(e); };
+          xhr.ontimeout = function () { var e = new Error("timeout"); e.name = "AbortError"; fail(e); };
+          xhr.onabort = function () { var e = new Error("aborted"); e.name = "AbortError"; fail(e); };
+          xhr.send();
+        });
+      }
+
+      function searchApi(q) {
+        var key = q.toLowerCase();
+        if (state.searchCache[key]) return Promise.resolve(state.searchCache[key]);
+        return fetchJson(API_SEARCH + encodeURIComponent(q)).then(function (data) {
+          if (!Array.isArray(data)) data = [];
+          state.searchCache[key] = data;
+          return data;
+        });
+      }
+
+      // ───────────────────────────── 결과 정리 ─────────────────────────────
+      function hasSynced(it) { return !!(it && it.syncedLyrics && String(it.syncedLyrics).trim()); }
+      function hasPlain(it) { return !!(it && it.plainLyrics && String(it.plainLyrics).trim()); }
+      function hasLyrics(it) { return hasSynced(it) || hasPlain(it); }
+
+      function isJunk(it) {
+        if (it.instrumental === true) return true;
+        var d = Number(it.duration) || 0;
+        if (d > 0 && d < 25) return true; // 자투리·깨진 등록(몇 초짜리) 제외
+        var name = (it.trackName || "") + " " + (it.albumName || "");
+        if (/\(inst\.?\)|\binst\.?\b|instrumental|반주/i.test(name)) return true;
+        return false;
+      }
+
+      function cleanItem(raw) {
+        return {
+          id: raw.id,
+          trackName: cleanText(raw.trackName || raw.name || ""),
+          artistName: cleanText(raw.artistName || ""),
+          albumName: cleanText(raw.albumName || ""),
+          duration: Number(raw.duration) || 0,
+          instrumental: !!raw.instrumental,
+          syncedLyrics: typeof raw.syncedLyrics === "string" ? raw.syncedLyrics : "",
+          plainLyrics: typeof raw.plainLyrics === "string" ? raw.plainLyrics : ""
+        };
+      }
+
+      function prepare(items) {
+        var out = [], seen = {};
+        items.forEach(function (raw, idx) {
+          if (!raw || raw.id == null) return;
+          var it = cleanItem(raw);
+          it._idx = idx;
+          if (isJunk(it)) return;
+          var key = norm(it.artistName) + "|" + norm(it.trackName) + "|" + Math.round(it.duration);
+          if (seen[key]) return;
+          seen[key] = true;
+          out.push(it);
+        });
+        out.sort(function (a, b) {
+          var ra = hasSynced(a) ? 2 : (hasPlain(a) ? 1 : 0);
+          var rb = hasSynced(b) ? 2 : (hasPlain(b) ? 1 : 0);
+          if (ra !== rb) return rb - ra;
+          return a._idx - b._idx;
+        });
+        return out;
+      }
+
+      // ───────────────────────────── LRC 파싱 ─────────────────────────────
+      var TIME_TAG = /\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?\]/g;
+
+      function parseSynced(lrc) {
+        var out = [];
+        var metaOffset = 0;
+        var rows = String(lrc).split(/\r?\n/);
+        for (var i = 0; i < rows.length; i++) {
+          var line = rows[i].trim();
+          if (!line) continue;
+          var off = line.match(/^\[offset:\s*([+-]?\d+)\s*\]$/i);
+          if (off) { metaOffset = (parseInt(off[1], 10) || 0) / 1000; continue; }
+          TIME_TAG.lastIndex = 0;
+          var times = [];
+          var m;
+          while ((m = TIME_TAG.exec(line)) !== null) {
+            var min = parseInt(m[1], 10);
+            var sec = parseInt(m[2], 10);
+            var frac = 0;
+            if (m[3]) frac = parseInt(m[3], 10) / Math.pow(10, m[3].length);
+            times.push(min * 60 + sec + frac);
+          }
+          if (!times.length) continue;
+          TIME_TAG.lastIndex = 0;
+          var text = cleanText(line.replace(TIME_TAG, "").replace(/<[^>]*>/g, ""));
+          if (!text) continue;
+          for (var j = 0; j < times.length; j++) {
+            out.push({ t: Math.max(0, times[j] + metaOffset), text: text });
+          }
+        }
+        out.sort(function (a, b) { return a.t - b.t; });
+        return out.filter(function (l, idx) {
+          if (idx === 0) return true;
+          var prev = out[idx - 1];
+          return !(Math.abs(l.t - prev.t) < 0.011 && l.text === prev.text);
+        });
+      }
+
+      function parsePlain(txt) {
+        var out = [];
+        String(txt || "").split(/\r?\n/).forEach(function (row) {
+          var text = cleanText(row);
+          if (text) out.push({ t: null, text: text });
+        });
+        return out;
+      }
+
+      // ───────────────────────────── 상태 표시 · 토스트 ─────────────────────────────
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+      }
+
+      function setStatus(text, opts) {
+        opts = opts || {};
+        var box = $("searchStatus");
+        box.className = opts.error ? "error" : "";
+        box.textContent = "";
+        if (!text) { box.hidden = true; return; }
+        if (opts.loading) {
+          var sp = document.createElement("span");
+          sp.className = "spinner";
+          box.appendChild(sp);
+        }
+        var span = document.createElement("span");
+        span.textContent = text;
+        box.appendChild(span);
+        box.hidden = false;
+      }
+
+      function showEmpty() {
+        var box = $("emptyBox");
+        box.textContent = "";
+        var p1 = document.createElement("p");
+        var strong = document.createElement("strong");
+        strong.textContent = "찾는 곡이 없나요?";
+        p1.appendChild(strong);
+        box.appendChild(p1);
+        var p2 = document.createElement("p");
+        p2.textContent = "· 영문 제목으로 검색해 보세요 (예: 폴킴 사랑하는 당신께 → Paul Kim Love Letter)\n· 제목만 넣어 보세요 (예: 좋은 밤 좋은 꿈)\n· 가수와 제목을 띄어쓰기로 구분해 보세요 (예: 김필 다시 사랑한다면)";
+        box.appendChild(p2);
+        box.hidden = false;
+      }
+
+      function hideEmpty() { $("emptyBox").hidden = true; }
+
+      // ───────────────────────────── 검색 ─────────────────────────────
+      function doSearch(rawQuery, opts) {
+        opts = opts || {};
+        rawQuery = String(rawQuery || "").replace(/\s+/g, " ").trim();
+        if (!rawQuery) { $("searchInput").focus(); return; }
+        var token = ++state.searchToken;
+        $("searchInput").value = rawQuery;
+        saveRecentQuery(rawQuery);
+        hideEmpty();
+        $("resultsBox").hidden = true;
+        $("resultsBox").open = false;
+        setStatus("‘" + rawQuery + "’ 검색 중…", { loading: true });
+        setFavActive(rawQuery);
+
+        var candidates = buildCandidates(rawQuery);
+        var best = null, used = null;
+
+        function next(i) {
+          if (i >= candidates.length) return Promise.resolve();
+          if (token !== state.searchToken) return Promise.resolve();
+          var cand = candidates[i];
+          return searchApi(cand.q).then(function (raw) {
+            if (token !== state.searchToken) return;
+            var items = prepare(raw);
+            if (items.length) {
+              if (!best) { best = items; used = cand; }
+              if (items.some(hasLyrics)) { best = items; used = cand; return; }
+            }
+            return delay(220).then(function () { return next(i + 1); });
+          });
+        }
+
+        next(0).then(function () {
+          if (token !== state.searchToken) return;
+          if (!best || !best.length) {
+            setStatus("‘" + rawQuery + "’ 검색 결과가 없어요. 영문 제목이나 제목만으로 다시 검색해 보세요.");
+            showEmpty();
+            return;
+          }
+          state.results = best;
+          state.usedQuery = used;
+          renderResults(rawQuery, best, used);
+          if (opts.autoPick) {
+            var pickable = best.filter(hasLyrics);
+            if (pickable.length) {
+              loadSong(pickable[0], { from: "auto", fromAuto: !!opts.fromAuto });
+              markSelected(pickable[0].id);
+            }
+          }
+        }).catch(function (err) {
+          if (token !== state.searchToken) return;
+          if (opts.fromAuto && state.tesla) state.tesla.trackKey = null; // 차량 곡 자동 검색 실패 → 다음 폴링에서 다시 시도
+          if (err && err.status === 429) {
+            setStatus("LRCLIB 요청이 잠시 몰렸어요. " + (err.retryAfter || 15) + "초 뒤에 다시 검색해 주세요.", { error: true });
+          } else if (err && err.name === "AbortError") {
+            setStatus("검색 응답이 늦어요(시간 초과). 인터넷 연결을 확인하고 다시 시도해 주세요.", { error: true });
+          } else {
+            setStatus("가사 서버(LRCLIB)에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.", { error: true });
+          }
+        });
+      }
+
+      function renderResults(rawQuery, items, used) {
+        var box = $("resultsBox");
+        var list = $("resultsList");
+        var syncedCount = items.filter(hasSynced).length;
+        var reran = used && norm(used.q) !== norm(rawQuery);
+
+        $("resultsSummary").textContent = "검색 결과 " + items.length + "곡";
+        var sub = "‘" + rawQuery + "’";
+        if (reran) sub += " → ‘" + used.q + "’ 자동 재검색";
+        if (syncedCount) sub += " · 싱크 가사 " + syncedCount + "곡 우선";
+        $("resultsSub").textContent = sub;
+
+        list.textContent = "";
+        items.forEach(function (it) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "result";
+          btn.dataset.id = String(it.id);
+
+          var badge = document.createElement("span");
+          badge.className = "badge " + (hasSynced(it) ? "sync" : (hasPlain(it) ? "plain" : "none"));
+          badge.textContent = hasSynced(it) ? "싱크 가사" : (hasPlain(it) ? "일반 가사" : "가사 없음");
+
+          var main = document.createElement("span");
+          main.className = "r-main";
+          var title = document.createElement("span");
+          title.className = "r-title";
+          title.textContent = it.trackName || "(제목 없음)";
+          var subEl = document.createElement("span");
+          subEl.className = "r-sub";
+          subEl.textContent = (it.artistName || "가수 미상") +
+            (it.albumName ? " · " + it.albumName : "") +
+            (it.duration ? " · " + fmtTime(it.duration) : "");
+          main.appendChild(title);
+          main.appendChild(subEl);
+
+          var dur = document.createElement("span");
+          dur.className = "r-dur";
+          dur.textContent = it.duration ? fmtTime(it.duration) : "";
+
+          btn.appendChild(badge);
+          btn.appendChild(main);
+          btn.appendChild(dur);
+
+          if (!hasLyrics(it)) {
+            btn.disabled = true;
+          } else {
+            btn.addEventListener("click", function () {
+              loadSong(it, { from: "result" });
+              markSelected(it.id);
+              $("resultsBox").open = false;
+            });
+          }
+          list.appendChild(btn);
+        });
+
+        box.hidden = false;
+        box.open = true;
+        if (reran) {
+          setStatus("1차 검색 0건 → " + used.why);
+        } else {
+          setStatus("‘" + rawQuery + "’ 결과 " + items.length + "곡 · 싱크 가사가 있는 곡을 위에 표시했어요. 곡을 누르면 가사가 열립니다.");
+        }
+      }
+
+      function markSelected(id) {
+        var nodes = $("resultsList").querySelectorAll(".result");
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].classList.toggle("selected", nodes[i].dataset.id === String(id));
+        }
+      }
+
+      // ───────────────────────────── 곡 불러오기 · 가사 표시 ─────────────────────────────
+      function loadSong(item, opts) {
+        opts = opts || {};
+        if (!opts.fromAuto && state.tesla) {
+          // 수동으로 다른 곡을 열면 자동 싱크 보정을 잠시 멈춘다 (차량 곡이 바뀌면 다시 자동 로드)
+          state.tesla.loadedKey = null;
+        }
+        var syncedText = hasSynced(item) ? item.syncedLyrics : "";
+        var lines = syncedText ? parseSynced(syncedText) : [];
+        var syncedMode = lines.length > 0;
+        if (!syncedMode) {
+          lines = parsePlain(hasPlain(item) ? item.plainLyrics : "");
+          if (!lines.length) { toast("이 곡은 가사가 비어 있어요."); return; }
+        }
+        var duration = Number(item.duration) || 0;
+        if (!duration && syncedMode) duration = lines[lines.length - 1].t + 6;
+        if (!duration) duration = 180;
+
+        state.song = { item: item, lines: lines, synced: syncedMode, duration: duration };
+        state.elapsed = 0;
+        state.playing = false;
+        state.playStart = null;
+        state.activeIdx = -1;
+        state.lastUiSec = -1;
+        state.userScrollUntil = 0;
+
+        $("nowTitle").textContent = item.trackName || "(제목 없음)";
+        $("nowMeta").textContent = [item.artistName || "가수 미상", item.albumName || null, fmtTime(duration)]
+          .filter(Boolean).join(" · ");
+        var badge = $("nowBadge");
+        badge.className = "badge " + (syncedMode ? "sync" : "plain");
+        badge.textContent = syncedMode ? "SYNC · 싱크 가사" : "일반 가사 · 시간 싱크 없음";
+
+        var player = $("player");
+        player.hidden = false;
+        player.classList.toggle("plain", !syncedMode);
+
+        var inner = $("lyricsInner");
+        inner.textContent = "";
+        lines.forEach(function (ln, i) {
+          var el;
+          if (syncedMode) {
+            el = document.createElement("button");
+            el.type = "button";
+            el.className = "line";
+            el.setAttribute("aria-label", fmtTime(ln.t) + " " + ln.text);
+            el.addEventListener("click", function () { jumpToLine(i); });
+          } else {
+            el = document.createElement("div");
+            el.className = "line plain-line";
+          }
+          el.textContent = ln.text;
+          inner.appendChild(el);
+        });
+
+        var seek = $("seek");
+        seek.max = String(duration);
+        seek.value = "0";
+        seek.disabled = !syncedMode;
+        seek.style.setProperty("--pct", "0%");
+        $("timeTotal").textContent = fmtTime(duration);
+        $("timeCur").textContent = "0:00";
+
+        $("btnPlay").disabled = !syncedMode;
+        $("btnRestart").disabled = !syncedMode;
+        $("btnMinus").disabled = !syncedMode;
+        $("btnPlus").disabled = !syncedMode;
+        $("btnPlay").textContent = "▶ 재생";
+        $("btnPlay").setAttribute("aria-pressed", "false");
+
+        $("lyricsNote").hidden = syncedMode;
+        if (!syncedMode) {
+          $("lyricsNote").textContent = "이 곡은 시간 싱크 가사가 없어 일반 가사로 표시해요. 가사 전체만 보여 주고 자동으로 넘어가지는 않아요.";
+        }
+        $("playerHint").hidden = !syncedMode;
+
+        $("lyricsBox").scrollTop = 0;
+        updateActive(true);
+        updateTimeUI(true);
+        saveRecentSong(item);
+        $("resultsBox").open = false;
+
+        if (opts.fromAuto) {
+          state.tesla.loadedKey = state.tesla.trackKey;
+          if (state.autoMedia) {
+            var am = state.autoMedia;
+            state.autoMedia = null;
+            var e0 = Number(am.elapsed);
+            // 곡 중간에 열어도 차량의 현재 재생 시점(elapsed)에 맞는 소절부터 보여준다
+            if (isFinite(e0) && e0 > 0) state.elapsed = clamp(e0, 0, duration);
+            if (am.status && /play/i.test(String(am.status))) setPlaying(true);
+            state.lastUiSec = -1;
+            updateActive(true);
+            updateTimeUI(true);
+          }
+        }
+
+        if (opts.scroll !== false) scrollPlayerIntoView();
+      }
+
+      function scrollPlayerIntoView() {
+        var p = $("player");
+        if (p.hidden) return;
+        requestAnimationFrame(function () {
+          var y = p.getBoundingClientRect().top + window.pageYOffset - 10;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        });
+      }
+
+      function applyActiveClass(idx) {
+        var kids = $("lyricsInner").children;
+        for (var i = 0; i < kids.length; i++) {
+          kids[i].classList.remove("active", "near");
+        }
+        if (idx >= 0 && kids[idx]) {
+          kids[idx].classList.add("active");
+          if (kids[idx - 1]) kids[idx - 1].classList.add("near");
+          if (kids[idx + 1]) kids[idx + 1].classList.add("near");
+        }
+        state.activeIdx = idx;
+      }
+
+      function findActiveIdx(t) {
+        var lines = state.song.lines;
+        var lo = 0, hi = lines.length - 1, idx = -1;
+        while (lo <= hi) {
+          var mid = (lo + hi) >> 1;
+          if (lines[mid].t <= t) { idx = mid; lo = mid + 1; } else { hi = mid - 1; }
+        }
+        return idx;
+      }
+
+      function updateActive(force) {
+        var s = state.song;
+        if (!s || !s.synced) return;
+        var idx = findActiveIdx(state.elapsed + state.offset);
+        if (idx === state.activeIdx && !force) return;
+        applyActiveClass(idx);
+        if (idx >= 0 && (force || (state.playing && Date.now() > state.userScrollUntil))) {
+          scrollToLine(idx, !force);
+        }
+        if (idx < 0 && force) $("lyricsBox").scrollTop = 0;
+      }
+
+      function scrollToLine(idx, smooth) {
+        var inner = $("lyricsInner");
+        var el = inner.children[idx];
+        if (!el) return;
+        var box = $("lyricsBox");
+        var boxRect = box.getBoundingClientRect();
+        var elRect = el.getBoundingClientRect();
+        var top = box.scrollTop + (elRect.top - boxRect.top) - (box.clientHeight - elRect.height) / 2;
+        top = clamp(top, 0, Math.max(0, box.scrollHeight - box.clientHeight));
+        if (smooth && box.scrollTo) box.scrollTo({ top: top, behavior: "smooth" });
+        else box.scrollTop = top;
+      }
+
+      function jumpToLine(i) {
+        var s = state.song;
+        if (!s || !s.synced) return;
+        var line = s.lines[i];
+        if (!line) return;
+        state.elapsed = clamp(line.t - state.offset, 0, s.duration);
+        if (state.playing) state.playStart = performance.now() - state.elapsed * 1000;
+        state.lastUiSec = -1;
+        updateActive(true);
+        updateTimeUI(true);
+      }
+
+      function updateTimeUI(force) {
+        var s = state.song;
+        if (!s) return;
+        var sec = Math.floor(state.elapsed);
+        if (force || sec !== state.lastUiSec) {
+          state.lastUiSec = sec;
+          $("timeCur").textContent = fmtTime(sec);
+        }
+        var seek = $("seek");
+        if (!state.draggingSeek && Math.abs(Number(seek.value) - state.elapsed) > 0.05) {
+          seek.value = String(state.elapsed);
+        }
+        var pct = s.duration > 0 ? clamp((state.elapsed / s.duration) * 100, 0, 100) : 0;
+        seek.style.setProperty("--pct", pct.toFixed(2) + "%");
+      }
+
+      function setPlaying(on) {
+        var s = state.song;
+        if (!s || !s.synced) return;
+        if (on) {
+          if (state.elapsed >= s.duration - 0.05) state.elapsed = 0;
+          state.playStart = performance.now() - state.elapsed * 1000;
+          state.playing = true;
+        } else {
+          state.playing = false;
+          state.playStart = null;
+        }
+        var b = $("btnPlay");
+        b.textContent = state.playing ? "⏸ 일시정지" : "▶ 재생";
+        b.setAttribute("aria-pressed", state.playing ? "true" : "false");
+      }
+
+      function togglePlay() {
+        if (!state.song || !state.song.synced) return;
+        setPlaying(!state.playing);
+      }
+
+      function restartSong() {
+        var s = state.song;
+        if (!s || !s.synced) return;
+        state.elapsed = 0;
+        if (state.playing) state.playStart = performance.now();
+        state.lastUiSec = -1;
+        updateActive(true);
+        updateTimeUI(true);
+      }
+
+      function seekBy(delta) {
+        var s = state.song;
+        if (!s || !s.synced) return;
+        state.elapsed = clamp(state.elapsed + delta, 0, s.duration);
+        if (state.playing) state.playStart = performance.now() - state.elapsed * 1000;
+        state.lastUiSec = -1;
+        updateActive(true);
+        updateTimeUI(true);
+      }
+
+      function applyOffset(delta) {
+        state.offset = clamp(Math.round((state.offset + delta) * 10) / 10, -10, 10);
+        writeLS(LS.offset, state.offset);
+        renderOffset();
+        if (state.song && state.song.synced) updateActive(true);
+      }
+
+      function renderOffset() {
+        var o = state.offset;
+        var sign = o > 0 ? "+" : (o < 0 ? "−" : "+");
+        $("offsetLabel").textContent = sign + Math.abs(o).toFixed(1) + "초";
+      }
+
+      function setFontSize(size) {
+        if (["sm", "md", "lg"].indexOf(size) === -1) size = "md";
+        document.documentElement.setAttribute("data-lyric-size", size);
+        writeLS(LS.font, size);
+        var btns = $("fontSeg").querySelectorAll("button");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("on", btns[i].dataset.size === size);
+        }
+        if (state.song && state.song.synced && state.activeIdx >= 0) {
+          requestAnimationFrame(function () { scrollToLine(state.activeIdx, false); });
+        }
+      }
+
+      // ───────────────────────────── 최근 재생 · 최근 검색 ─────────────────────────────
+      function getRecentSongs() {
+        var a = readLS(LS.recentSongs, []);
+        return Array.isArray(a) ? a : [];
+      }
+
+      function saveRecentSong(item) {
+        var list = getRecentSongs().filter(function (x) { return x && x.id !== item.id; });
+        list.unshift({
+          id: item.id,
+          trackName: item.trackName || "",
+          artistName: item.artistName || "",
+          albumName: item.albumName || "",
+          duration: Number(item.duration) || 0
+        });
+        writeLS(LS.recentSongs, list.slice(0, 12));
+        renderRecent();
+      }
+
+      function getRecentQueries() {
+        var a = readLS(LS.recentQueries, []);
+        return Array.isArray(a) ? a : [];
+      }
+
+      function saveRecentQuery(q) {
+        var list = getRecentQueries().filter(function (x) { return x !== q; });
+        list.unshift(q);
+        writeLS(LS.recentQueries, list.slice(0, 8));
+        renderRecent();
+      }
+
+      function renderRecent() {
+        var songs = getRecentSongs();
+        var queries = getRecentQueries();
+        var sec = $("recentSection");
+        if (!songs.length && !queries.length) { sec.hidden = true; return; }
+        sec.hidden = false;
+
+        var sRow = $("recentSongs");
+        sRow.textContent = "";
+        songs.slice(0, 8).forEach(function (s) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          var t = document.createElement("span");
+          t.className = "t";
+          t.textContent = (s.artistName ? s.artistName + " · " : "") + (s.trackName || "");
+          b.appendChild(t);
+          b.addEventListener("click", function () { openSongById(s); });
+          sRow.appendChild(b);
+        });
+        $("recentSongsLabel").hidden = !songs.length;
+
+        var qRow = $("recentQueries");
+        qRow.textContent = "";
+        queries.slice(0, 6).forEach(function (q) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          var t = document.createElement("span");
+          t.className = "t";
+          t.textContent = q;
+          b.appendChild(t);
+          b.addEventListener("click", function () {
+            $("searchInput").value = q;
+            doSearch(q, { autoPick: false });
+            scrollToTop();
+          });
+          qRow.appendChild(b);
+        });
+        $("recentQueriesLabel").hidden = !queries.length;
+      }
+
+      function openSongById(song) {
+        setStatus("곡 정보 불러오는 중…", { loading: true });
+        hideEmpty();
+        fetchJson(API_GET + song.id).then(function (item) {
+          setStatus("");
+          if (!item || item.id == null) throw new Error("empty");
+          var it = cleanItem(item);
+          if (!hasLyrics(it)) { toast("이 곡은 가사가 비어 있어요."); return; }
+          loadSong(it, { from: "recent" });
+          markSelected(it.id);
+          setFavActive(null);
+        }).catch(function (err) {
+          if (err && err.status === 404) {
+            setStatus("곡 정보를 찾지 못했어요. 검색으로 다시 찾아 주세요.", { error: true });
+          } else if (err && err.status === 429) {
+            setStatus("LRCLIB 요청이 잠시 몰렸어요. " + (err.retryAfter || 15) + "초 뒤에 다시 시도해 주세요.", { error: true });
+          } else {
+            setStatus("곡 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.", { error: true });
+          }
+        });
+      }
+
+      // ───────────────────────────── 빠른 시작 애창곡 ─────────────────────────────
+      function renderFavorites() {
+        var grid = $("favGrid");
+        FAVORITES.forEach(function (f) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "fav-chip";
+          b.dataset.query = f.query;
+
+          var ico = document.createElement("span");
+          ico.className = "ico";
+          ico.setAttribute("aria-hidden", "true");
+          ico.textContent = "🎤";
+
+          var txt = document.createElement("span");
+          txt.className = "fav-text";
+          var a = document.createElement("span");
+          a.className = "fav-artist";
+          a.textContent = f.artist;
+          var t = document.createElement("span");
+          t.className = "fav-title";
+          t.textContent = f.title;
+          txt.appendChild(a);
+          txt.appendChild(t);
+
+          b.appendChild(ico);
+          b.appendChild(txt);
+          b.addEventListener("click", function () {
+            $("searchInput").value = f.query;
+            doSearch(f.query, { autoPick: true });
+          });
+          grid.appendChild(b);
+        });
+      }
+
+      function setFavActive(query) {
+        var chips = $("favGrid").querySelectorAll(".fav-chip");
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].classList.toggle("active", !!query && chips[i].dataset.query === query);
+        }
+      }
+
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ───────────────────────────── Tesla Fleet API 자동 연동 ─────────────────────────────
+      function setTeslaMsg(text, isError) {
+        var el = $("teslaMsg");
+        if (!el) return;
+        el.textContent = text || "";
+        el.className = "tp-msg " + (isError ? "err" : "ok");
+      }
+
+      function fmtClock(ts) {
+        var d = new Date(Number(ts) || Date.now());
+        function p(n) { return (n < 10 ? "0" : "") + n; }
+        return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+      }
+
+      function randomState() {
+        try {
+          var a = new Uint8Array(16);
+          (window.crypto || window.msCrypto).getRandomValues(a);
+          var s = "";
+          for (var i = 0; i < a.length; i++) s += ("0" + a[i].toString(16)).slice(-2);
+          return s;
+        } catch (e) {
+          return String(Date.now()) + Math.random().toString(36).slice(2);
+        }
+      }
+
+      function getTeslaClientId() {
+        var c = readLS(LS.teslaClient, "");
+        c = typeof c === "string" ? c.trim() : "";
+        return c || TESLA_DEFAULT_CLIENT_ID;
+      }
+
+      function getTeslaProxy() {
+        var p = readLS(LS.teslaProxy, "");
+        p = typeof p === "string" ? p.trim() : "";
+        return (p || TESLA_DEFAULT_PROXY_URL).replace(/\/+$/, "");
+      }
+
+      function getTeslaToken() {
+        var t = readLS(LS.teslaToken, null);
+        return (t && typeof t === "object" && t.access_token) ? t : null;
+      }
+
+      function saveTeslaToken(data) {
+        var now = Date.now();
+        var prev = readLS(LS.teslaToken, null) || {};
+        var expiresIn = Number(data.expires_in) || 0;
+        var token = {
+          access_token: data.access_token,
+          refresh_token: data.refresh_token || prev.refresh_token || "",
+          token_type: data.token_type || "Bearer",
+          scope: data.scope || "",
+          expires_in: expiresIn,
+          expires_at: expiresIn ? now + expiresIn * 1000 : 0,
+          obtained_at: now
+        };
+        writeLS(LS.teslaToken, token);
+        return token;
+      }
+
+      function getTeslaPollSec() {
+        var v = Number(readLS(LS.teslaPoll, TESLA_POLL_DEFAULT));
+        return TESLA_POLL_OPTIONS.indexOf(v) !== -1 ? v : TESLA_POLL_DEFAULT;
+      }
+
+      function msToSec(ms) {
+        var v = Number(ms);
+        return (isFinite(v) && v > 0) ? v / 1000 : 0;
+      }
+
+      // 중계 서버(Vercel Function) 호출용 XHR (JSON 본문 · Authorization 헤더 · 상태 코드 반환)
+      function teslaHttp(method, url, body, accessToken, timeoutMs) {
+        return new Promise(function (resolve, reject) {
+          var xhr = new XMLHttpRequest();
+          xhr.open(method, url, true);
+          xhr.timeout = timeoutMs || 20000;
+          xhr.setRequestHeader("Accept", "application/json");
+          if (body != null) xhr.setRequestHeader("Content-Type", "application/json");
+          if (accessToken) xhr.setRequestHeader("Authorization", "Bearer " + accessToken);
+          xhr.onload = function () {
+            var json = null;
+            try { json = xhr.responseText ? JSON.parse(xhr.responseText) : null; } catch (e) { json = null; }
+            resolve({ status: xhr.status, json: json });
+          };
+          xhr.onerror = function () { var e = new Error("network error"); e.name = "NetworkError"; reject(e); };
+          xhr.ontimeout = function () { var e = new Error("timeout"); e.name = "AbortError"; reject(e); };
+          xhr.onabort = function () { var e = new Error("aborted"); e.name = "AbortError"; reject(e); };
+          xhr.send(body != null ? JSON.stringify(body) : null);
+        });
+      }
+
+      // ── Tesla OAuth: 로그인 시작 ──
+      function buildTeslaAuthUrl(client, stateVal) {
+        return TESLA_AUTH_URL +
+          "?response_type=code" +
+          "&client_id=" + encodeURIComponent(client) +
+          "&redirect_uri=" + encodeURIComponent(TESLA_REDIRECT_URI) +
+          "&scope=" + encodeURIComponent(TESLA_SCOPE) +
+          "&state=" + encodeURIComponent(stateVal);
+      }
+
+      function startTeslaLogin() {
+        var client = getTeslaClientId();
+        var proxy = getTeslaProxy();
+        if (!proxy) {
+          $("teslaPanel").open = true;
+          setTeslaMsg("먼저 Vercel 중계 서버 URL을 입력하고 [설정 저장]을 눌러 주세요.", true);
+          $("teslaProxy").focus();
+          return;
+        }
+        if (!/^https:\/\//i.test(proxy)) {
+          setTeslaMsg("Vercel 중계 서버 URL은 https://로 시작해야 합니다.", true);
+          return;
+        }
+        var st = randomState();
+        try { sessionStorage.setItem(SS_OAUTH_STATE, JSON.stringify({ state: st, at: Date.now() })); } catch (e) {}
+        var url = buildTeslaAuthUrl(client, st);
+        setTeslaMsg("Tesla 로그인 화면으로 이동합니다…", false);
+        location.href = url;
+      }
+
+      function cleanTeslaCallbackUrl() {
+        try {
+          var params = new URLSearchParams(location.search);
+          ["code", "state", "error", "error_description"].forEach(function (k) { params.delete(k); });
+          var qs = params.toString();
+          history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        } catch (e) {}
+      }
+
+      // ── Tesla OAuth: 리다이렉트 복귀(?code=...&state=...) 처리 ──
+      function handleTeslaCallback(code, stateParam) {
+        $("teslaPanel").open = true;
+        var saved = null;
+        try { saved = JSON.parse(sessionStorage.getItem(SS_OAUTH_STATE) || "null"); } catch (e) {}
+        try { sessionStorage.removeItem(SS_OAUTH_STATE); } catch (e) {}
+        cleanTeslaCallbackUrl();
+
+        if (!saved || !saved.state || String(saved.state) !== String(stateParam || "")) {
+          setTeslaMsg("로그인 확인 값(state)이 일치하지 않아요. [🔑 Tesla로 로그인]을 다시 눌러 주세요.", true);
+          renderTeslaStatus();
+          return;
+        }
+        var proxy = getTeslaProxy();
+        if (!proxy) {
+          setTeslaMsg("Vercel 중계 서버 URL이 비어 있어 토큰을 받을 수 없어요. 주소를 저장한 뒤 다시 로그인해 주세요.", true);
+          renderTeslaStatus();
+          return;
+        }
+
+        state.tesla.connecting = true;
+        renderTeslaStatus();
+        setTeslaMsg("Tesla 인증 코드를 토큰으로 바꾸는 중…", false);
+
+        teslaHttp("POST", proxy + "/api/tesla-token", { code: code, redirect_uri: TESLA_REDIRECT_URI }, null, 30000)
+          .then(function (r) {
+            state.tesla.connecting = false;
+            var d = r.json || {};
+            if (r.status !== 200 || !d.access_token) {
+              var why = d.error_description || d.message || d.error || ("HTTP " + r.status);
+              if (r.status === 404) why = "중계 서버 주소를 확인해 주세요 (HTTP 404)";
+              if (/invalid_auth_code|expired|invalid_grant/i.test(String(d.error || "") + " " + String(d.error_description || ""))) {
+                why += " — 인증 코드가 만료됐어요. 다시 로그인해 주세요.";
+              } else if (d.error === "server_not_configured") {
+                why = "Vercel 환경변수 TESLA_CLIENT_SECRET 이 설정되지 않았어요.";
+              }
+              setTeslaMsg("Tesla 로그인 실패: " + why, true);
+              renderTeslaStatus();
+              return;
+            }
+            saveTeslaToken(d);
+            setTeslaMsg("Tesla 로그인 완료! 자동 연동을 시작합니다.", false);
+            toast("🔑 Tesla 로그인 완료 · 자동 연동 시작");
+            setTeslaAuto(true, { silent: true });
+          })
+          .catch(function (err) {
+            state.tesla.connecting = false;
+            setTeslaMsg("Vercel 중계 서버에 연결하지 못했어요 (" + (err && err.name === "AbortError" ? "시간 초과" : "네트워크 오류") + "). 서버 URL을 확인해 주세요.", true);
+            renderTeslaStatus();
+          });
+      }
+
+      // ── 토큰 갱신 (리프레시 토큰은 1회용 → 응답의 새 refresh_token 저장) ──
+      function refreshTeslaToken() {
+        var T = state.tesla;
+        if (T.refreshing) return T.refreshing;
+        var tok = getTeslaToken();
+        var proxy = getTeslaProxy();
+        if (!tok || !tok.refresh_token || !proxy) {
+          var no = new Error("no refresh token");
+          no.teslaAuth = true;
+          return Promise.reject(no);
+        }
+        T.refreshing = teslaHttp("POST", proxy + "/api/tesla-refresh", { refresh_token: tok.refresh_token }, null, 30000)
+          .then(function (r) {
+            var d = r.json || {};
+            if (r.status === 200 && d.access_token) return saveTeslaToken(d);
+            var e = new Error("refresh failed: HTTP " + r.status);
+            if (r.status === 400 || r.status === 401 || r.status === 403) e.teslaAuth = true;
+            throw e;
+          })
+          .then(function (v) { T.refreshing = null; return v; },
+                function (err) { T.refreshing = null; throw err; });
+        return T.refreshing;
+      }
+
+      // ── 폴링 ──
+      function stopTeslaTimer() {
+        if (state.tesla.timer) { clearInterval(state.tesla.timer); state.tesla.timer = null; }
+      }
+
+      function startTeslaTimer(immediate) {
+        stopTeslaTimer();
+        if (!state.tesla.auto) return;
+        var ms = getTeslaPollSec() * 1000;
+        state.tesla.timer = setInterval(function () { pollTeslaNow(); }, ms);
+        if (immediate && !document.hidden) pollTeslaNow();
+      }
+
+      function setTeslaAuto(on, opts) {
+        opts = opts || {};
+        var T = state.tesla;
+        if (on) {
+          if (!getTeslaProxy()) {
+            $("teslaPanel").open = true;
+            setTeslaMsg("먼저 Vercel 중계 서버 URL을 저장해 주세요.", true);
+            return;
+          }
+          if (!getTeslaToken()) {
+            $("teslaPanel").open = true;
+            setTeslaMsg("먼저 [🔑 Tesla로 로그인]을 눌러 주세요.", true);
+            return;
+          }
+          T.auto = true;
+          T.error = null;
+          writeLS(LS.teslaAuto, true);
+          startTeslaTimer(true);
+          if (!opts.silent) {
+            setTeslaMsg("자동 연동을 켰어요. " + getTeslaPollSec() + "초마다 차량 재생 곡을 확인합니다.", false);
+            toast("⚡ 자동 연동 켜짐");
+          }
+        } else {
+          T.auto = false;
+          writeLS(LS.teslaAuto, false);
+          stopTeslaTimer();
+          if (!opts.silent) {
+            setTeslaMsg("자동 연동을 껐어요. 수동 검색 모드로 돌아갑니다.", false);
+            toast("자동 연동 꺼짐");
+          }
+        }
+        renderTeslaStatus();
+      }
+
+      function initTeslaAutoRestore() {
+        var T = state.tesla;
+        if (!T.auto) { renderTeslaStatus(); return; }
+        if (T.connecting) return; // 로그인 콜백 처리 중이면 그쪽에서 시작
+        if (!getTeslaProxy() || !getTeslaToken()) {
+          T.auto = false;
+          writeLS(LS.teslaAuto, false);
+          renderTeslaStatus();
+          return;
+        }
+        startTeslaTimer(true);
+        renderTeslaStatus();
+      }
+
+      function pollTeslaNow(opts) {
+        opts = opts || {};
+        var T = state.tesla;
+        if (!T.auto || T.busy) return Promise.resolve();
+        if (document.hidden && !opts.force) return Promise.resolve();
+        var proxy = getTeslaProxy();
+        var tok = getTeslaToken();
+        if (!proxy || !tok) {
+          T.auto = false;
+          stopTeslaTimer();
+          renderTeslaStatus();
+          return Promise.resolve();
+        }
+        T.busy = true;
+
+        function requestNow(accessToken) {
+          var url = proxy + "/api/tesla-now-playing" + (T.vehicleId ? "?vehicle_id=" + encodeURIComponent(T.vehicleId) : "");
+          return teslaHttp("GET", url, null, accessToken, 20000);
+        }
+
+        // 액세스 토큰 만료가 임박하면 먼저 갱신
+        var pre = Promise.resolve(tok);
+        if (tok.expires_at && Date.now() > tok.expires_at - 60000 && tok.refresh_token) {
+          pre = refreshTeslaToken().catch(function () { return tok; });
+        }
+
+        return pre.then(function (cur) {
+          return requestNow(cur.access_token);
+        }).then(function (r) {
+          if (r.status === 401) {
+            // 401 이면 토큰 갱신 후 딱 1번만 재시도
+            return refreshTeslaToken().then(function (nt) {
+              return requestNow(nt.access_token);
+            }).then(function (r2) {
+              if (r2.status === 401) {
+                var e = new Error("unauthorized after refresh");
+                e.teslaAuth = true;
+                throw e;
+              }
+              return r2;
+            });
+          }
+          return r;
+        }).then(function (r) {
+          if (r.status === 404 && T.vehicleId) {
+            // 캐시된 vehicle_id 가 더 이상 없으면 지우고 다음 폴링에 목록에서 다시 고른다
+            T.vehicleId = null;
+            writeLS(LS.teslaVehicle, "");
+            T.error = null;
+            renderTeslaStatus();
+            return;
+          }
+          if (r.status !== 200 || !r.json) {
+            var j = r.json || {};
+            T.error = (j.message || j.error || ("HTTP " + r.status)) +
+              (r.status === 404 ? " — 중계 서버 주소(API 경로)를 확인해 주세요" : "");
+            renderTeslaStatus();
+            return;
+          }
+          applyNowPlaying(r.json);
+        }).catch(function (err) {
+          if (err && err.teslaAuth) {
+            T.auto = false;
+            writeLS(LS.teslaAuto, false);
+            stopTeslaTimer();
+            T.error = "Tesla 로그인이 만료됐어요 — [🔑 Tesla로 로그인]을 다시 눌러 주세요";
+            setTeslaMsg(T.error, true);
+            renderTeslaStatus();
+            return;
+          }
+          T.error = (err && err.name === "AbortError") ? "중계 서버 응답 시간 초과" : "중계 서버에 연결하지 못했어요";
+          renderTeslaStatus();
+        }).then(function () { T.busy = false; }, function () { T.busy = false; });
+      }
+
+      function applyNowPlaying(d) {
+        var T = state.tesla;
+        T.lastPoll = Date.now();
+        T.error = null;
+        T.online = d.online === true;
+        T.carState = d.state ? String(d.state) : (T.online ? "online" : "unknown");
+        if (d.display_name) T.displayName = String(d.display_name);
+        if (d.vehicle_id != null && d.vehicle_id !== "") {
+          if (String(T.vehicleId) !== String(d.vehicle_id)) {
+            T.vehicleId = d.vehicle_id;
+            writeLS(LS.teslaVehicle, d.vehicle_id);
+          }
+        }
+
+        // 차량이 절전/오프라인 → 깨우지 않고 대기 (배지에 '차량 절전 중 (깨우지 않음)')
+        if (!T.online) {
+          T.trackKey = null;
+          T.loadedKey = null;
+          T.lastTitle = "";
+          T.lastArtist = "";
+          renderTeslaStatus();
+          return;
+        }
+
+        var title = cleanText(d.title || "");
+        var artist = cleanText(d.artist || "");
+        var status = String(d.status || "");
+        var elapsedSec = msToSec(d.elapsed_ms);
+        var durationSec = msToSec(d.duration_ms);
+
+        if (!title) {
+          T.trackKey = null;
+          T.loadedKey = null;
+          T.lastTitle = "";
+          T.lastArtist = "";
+          T.lastStatus = status;
+          renderTeslaStatus();
+          return;
+        }
+
+        var key = norm(title) + "|" + norm(artist);
+        T.lastTitle = title;
+        T.lastArtist = artist;
+        T.lastStatus = status;
+        T.lastElapsed = elapsedSec;
+        T.lastDuration = durationSec;
+
+        if (key !== T.trackKey) {
+          // 새 곡 감지 → 기존 LRCLIB 별칭·자동 재검색 로직으로 싱크 가사 자동 로드
+          T.trackKey = key;
+          T.loadedKey = null;
+          var query = [artist, title].filter(Boolean).join(" ").trim();
+          if (T.lastToastQuery !== query) {
+            T.lastToastQuery = query;
+            toast("🎵 차량 재생 감지: " + query);
+          }
+          window.TeslaLyricsAutoLink.applyMediaState({
+            title: title,
+            artist: artist,
+            album: cleanText(d.album || ""),
+            source: d.source || "",
+            status: status,
+            elapsed: elapsedSec,
+            duration: durationSec
+          });
+        } else {
+          syncLyricsToCar(status, elapsedSec, durationSec);
+        }
+        renderTeslaStatus();
+      }
+
+      // 같은 곡이 계속 재생 중이면 차량의 elapsed_ms 기준으로 현재 소절을 자동 보정
+      function syncLyricsToCar(status, elapsedSec, durationSec) {
+        var T = state.tesla;
+        var s = state.song;
+        if (!s || T.loadedKey !== T.trackKey) return;
+
+        // 라디오(길이 5시간 등)처럼 elapsed 가 의미 없는 소스는 위치 보정을 건너뛴다
+        var trusted = isFinite(elapsedSec) && elapsedSec >= 0 && elapsedSec < 3 * 3600 && durationSec < 3 * 3600;
+        if (trusted && s.synced) {
+          var e = clamp(elapsedSec, 0, s.duration);
+          var drift = e - state.elapsed;
+          if (Math.abs(drift) > 1.5) {
+            state.elapsed = e;
+            if (state.playing) state.playStart = performance.now() - e * 1000;
+            state.lastUiSec = -1;
+            updateActive(true);
+            updateTimeUI(true);
+          }
+        }
+
+        if (s.synced) {
+          var playing = /play/i.test(String(status));
+          if (playing && !state.playing) {
+            if (state.elapsed >= s.duration - 0.05) state.elapsed = 0;
+            setPlaying(true);
+          } else if (!playing && state.playing) {
+            setPlaying(false);
+          }
+        }
+      }
+
+      function renderTeslaStatus() {
+        var T = state.tesla;
+        var proxy = getTeslaProxy();
+        var tok = getTeslaToken();
+        var pollSec = getTeslaPollSec();
+
+        var pillText = "수동 검색 모드";
+        var pillCls = "mode-pill";
+        var summary = "수동 검색 모드 · Tesla 로그인 전";
+        var conn = "연결 상태: Tesla 로그인 전 — 아래 [🔑 Tesla로 로그인]을 누르면 차량 재생 곡을 자동으로 가져옵니다";
+
+        if (tok && !T.auto) {
+          pillText = "수동 검색 모드";
+          pillCls = "mode-pill";
+          summary = "수동 검색 모드 · Tesla 로그인됨 (자동 연동 꺼짐)";
+          conn = "연결 상태: Tesla 로그인됨 · 자동 연동 꺼짐 — [▶ 자동 연동 켜기]를 누르면 " + pollSec + "초마다 재생 곡을 확인합니다";
+        } else if (tok && T.auto && T.connecting) {
+          pillText = "⚡ 연결 확인 중…";
+          pillCls = "mode-pill on";
+          summary = "자동 연동 ON · 연결 확인 중…";
+          conn = "연결 상태: 차량 연결 확인 중…";
+        } else if (tok && T.auto && T.error) {
+          pillText = "⚠️ 자동 연동 오류";
+          pillCls = "mode-pill err";
+          summary = "자동 연동 ON · 오류";
+          conn = "연결 상태: 오류 — " + T.error + (T.lastPoll ? " · 마지막 확인 " + fmtClock(T.lastPoll) : "");
+        } else if (tok && T.auto && T.online === false) {
+          pillText = "😴 차량 절전 중 (깨우지 않음)";
+          pillCls = "mode-pill sleep";
+          summary = "자동 연동 ON · 차량 절전 중 (깨우지 않음)";
+          conn = "연결 상태: 차량 절전 중 (깨우지 않음 · state=" + (T.carState || "asleep") + ") — 깨우지 않고 기다립니다" +
+            (T.lastPoll ? " · 마지막 확인 " + fmtClock(T.lastPoll) : "");
+        } else if (tok && T.auto && T.online === true) {
+          pillText = "⚡ 자동 연동 ON";
+          pillCls = "mode-pill on";
+          var playingNow = /play/i.test(T.lastStatus);
+          if (T.lastTitle) {
+            summary = "자동 연동 ON · " + pollSec + "초마다 확인 · " + (playingNow ? "재생 중" : (T.lastStatus || "대기"));
+            var pos = T.lastElapsed ? fmtTime(T.lastElapsed) + (T.lastDuration && T.lastDuration < 3 * 3600 ? " / " + fmtTime(T.lastDuration) : "") + " · " : "";
+            conn = "연결 상태: 차량 온라인" + (T.displayName ? " (" + T.displayName + ")" : "") + " · " + pos +
+              T.lastArtist + (T.lastArtist ? " – " : "") + T.lastTitle;
+          } else {
+            summary = "자동 연동 ON · 차량 온라인 · 재생 중인 곡 없음";
+            conn = "연결 상태: 차량 온라인" + (T.displayName ? " (" + T.displayName + ")" : "") +
+              " · 재생 중인 곡 정보가 없어요 (차량에서 음악을 재생해 보세요)" +
+              (T.lastPoll ? " · 마지막 확인 " + fmtClock(T.lastPoll) : "");
+          }
+        } else if (tok && T.auto) {
+          pillText = "⚡ 자동 연동 ON";
+          pillCls = "mode-pill on";
+          summary = "자동 연동 ON · " + pollSec + "초마다 확인 중";
+          conn = "연결 상태: 차량 상태를 확인하는 중…";
+        } else if (proxy && !tok) {
+          conn = "연결 상태: 중계 서버 URL 저장됨 · [🔑 Tesla로 로그인]을 눌러 주세요";
+        }
+
+        var pill = $("modePill");
+        pill.textContent = pillText;
+        pill.className = pillCls;
+        $("teslaState").textContent = summary;
+        $("teslaConnectState").textContent = conn;
+
+        var loginBtn = $("teslaLogin");
+        if (loginBtn) loginBtn.textContent = tok ? "🔑 Tesla 다시 로그인" : "🔑 Tesla로 로그인";
+
+        var autoBtn = $("teslaAutoBtn");
+        if (autoBtn) {
+          autoBtn.textContent = T.auto ? "⏸ 자동 연동 끄기" : "▶ 자동 연동 켜기";
+          autoBtn.disabled = !(tok && proxy);
+        }
+
+        var logoutBtn = $("teslaLogout");
+        if (logoutBtn) logoutBtn.disabled = !tok;
+
+        var info = $("teslaTokenInfo");
+        if (info) {
+          if (tok) {
+            var exp = tok.expires_at ? " · 액세스 토큰 만료 " + fmtClock(tok.expires_at) + " (만료 시 자동 갱신)" : "";
+            info.textContent = "토큰: 저장됨" + (tok.refresh_token ? " (리프레시 토큰 있음)" : " (리프레시 토큰 없음)") +
+              exp + (T.vehicleId ? " · 차량 ID " + T.vehicleId : "");
+          } else {
+            info.textContent = "토큰: 없음";
+          }
+        }
+      }
+
+      function initTeslaPanel() {
+        var c = readLS(LS.teslaClient, "");
+        var p = readLS(LS.teslaProxy, "");
+        $("teslaClient").value = (typeof c === "string" && c.trim()) ? c.trim() : TESLA_DEFAULT_CLIENT_ID;
+        $("teslaProxy").value = (typeof p === "string" && p.trim()) ? p.trim() : TESLA_DEFAULT_PROXY_URL;
+        $("teslaPollSelect").value = String(getTeslaPollSec());
+        state.tesla.vehicleId = readLS(LS.teslaVehicle, "") || null;
+        state.tesla.auto = readLS(LS.teslaAuto, false) === true;
+
+        $("saveTesla").addEventListener("click", function () {
+          var cv = $("teslaClient").value.trim() || TESLA_DEFAULT_CLIENT_ID;
+          var pv = ($("teslaProxy").value.trim() || TESLA_DEFAULT_PROXY_URL).replace(/\/+$/, "");
+          if (pv && !/^https:\/\//i.test(pv)) { setTeslaMsg("Vercel 중계 서버 URL은 https://로 시작해야 합니다.", true); return; }
+          writeLS(LS.teslaClient, cv);
+          writeLS(LS.teslaProxy, pv);
+          $("teslaClient").value = cv;
+          $("teslaProxy").value = pv;
+          renderTeslaStatus();
+          setTeslaMsg(pv
+            ? "설정을 이 브라우저에만 저장했어요. 이제 [🔑 Tesla로 로그인]을 눌러 주세요."
+            : "설정을 저장했어요. Vercel 중계 서버 URL을 입력하면 자동 연동을 켤 수 있어요.", false);
+        });
+
+        $("clearTesla").addEventListener("click", function () {
+          $("teslaClient").value = TESLA_DEFAULT_CLIENT_ID;
+          $("teslaProxy").value = TESLA_DEFAULT_PROXY_URL;
+          writeLS(LS.teslaClient, "");
+          writeLS(LS.teslaProxy, "");
+          renderTeslaStatus();
+          setTeslaMsg("기본값으로 되돌렸어요 (저장된 Tesla 토큰은 그대로 있습니다).", false);
+        });
+
+        $("teslaPollSelect").addEventListener("change", function () {
+          var v = Number($("teslaPollSelect").value);
+          if (TESLA_POLL_OPTIONS.indexOf(v) === -1) v = TESLA_POLL_DEFAULT;
+          writeLS(LS.teslaPoll, v);
+          if (state.tesla.auto) startTeslaTimer(false);
+          renderTeslaStatus();
+        });
+
+        $("teslaLogin").addEventListener("click", startTeslaLogin);
+
+        $("teslaAutoBtn").addEventListener("click", function () {
+          setTeslaAuto(!state.tesla.auto);
+        });
+
+        $("teslaLogout").addEventListener("click", function () {
+          var wasAuto = state.tesla.auto;
+          state.tesla.auto = false;
+          stopTeslaTimer();
+          try { localStorage.removeItem(LS.teslaToken); } catch (e) {}
+          try { localStorage.removeItem(LS.teslaVehicle); } catch (e) {}
+          writeLS(LS.teslaAuto, false);
+          state.tesla.vehicleId = null;
+          state.tesla.online = null;
+          state.tesla.carState = null;
+          state.tesla.displayName = null;
+          state.tesla.trackKey = null;
+          state.tesla.loadedKey = null;
+          state.tesla.lastTitle = "";
+          state.tesla.lastArtist = "";
+          state.tesla.lastStatus = "";
+          state.tesla.error = null;
+          renderTeslaStatus();
+          setTeslaMsg("연동을 해제했어요. 이 브라우저에 저장된 Tesla 토큰·차량 ID를 삭제했습니다." + (wasAuto ? " 자동 연동도 꺼집니다." : ""), false);
+          toast("Tesla 연동 해제 · 토큰 삭제 완료");
+        });
+
+        renderTeslaStatus();
+      }
+
+      // 외부(다른 스크립트)에서도 호출할 수 있는 자리.
+      // media: { title, artist, album, duration(초), elapsed(초), status }
+      window.TeslaLyricsAutoLink = {
+        isConfigured: function () {
+          return !!(getTeslaProxy() && getTeslaToken());
+        },
+        isAutoOn: function () { return !!state.tesla.auto; },
+        pollNow: function () { return pollTeslaNow({ force: true }); },
+        buildAuthUrl: buildTeslaAuthUrl,
+        applyMediaState: function (media) {
+          if (!media || !media.title) return false;
+          var query = [media.artist, media.title].filter(Boolean).join(" ").trim();
+          if (!query) return false;
+          state.autoMedia = media;
+          $("searchInput").value = query;
+          doSearch(query, { autoPick: true, fromAuto: true });
+          return true;
+        }
+      };
+
+      // ───────────────────────────── 재생 루프 ─────────────────────────────
+      function tick() {
+        if (state.playing && state.song) {
+          var s = state.song;
+          var el = (performance.now() - state.playStart) / 1000;
+          if (el >= s.duration) {
+            state.elapsed = s.duration;
+            setPlaying(false);
+            updateActive();
+            updateTimeUI(true);
+          } else {
+            state.elapsed = el;
+            updateActive();
+            updateTimeUI();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // ───────────────────────────── 초기화 ─────────────────────────────
+      function init() {
+        var savedOffset = Number(readLS(LS.offset, 0));
+        state.offset = isFinite(savedOffset) ? clamp(savedOffset, -10, 10) : 0;
+        renderOffset();
+        setFontSize(readLS(LS.font, "md"));
+        renderFavorites();
+        renderRecent();
+        initTeslaPanel();
+
+        $("searchForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          doSearch($("searchInput").value, { autoPick: false });
+          requestAnimationFrame(function () {
+            var st = $("searchStatus");
+            var y = st.getBoundingClientRect().top + window.pageYOffset - 12;
+            window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+          });
+        });
+
+        $("btnPlay").addEventListener("click", togglePlay);
+        $("btnRestart").addEventListener("click", restartSong);
+        $("btnMinus").addEventListener("click", function () { applyOffset(-0.5); });
+        $("btnPlus").addEventListener("click", function () { applyOffset(0.5); });
+
+        $("fontSeg").addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest("button[data-size]") : null;
+          if (btn) setFontSize(btn.dataset.size);
+        });
+
+        var seek = $("seek");
+        function beginDrag() { state.draggingSeek = true; }
+        function endDrag() { state.draggingSeek = false; }
+        seek.addEventListener("pointerdown", beginDrag);
+        seek.addEventListener("pointerup", endDrag);
+        seek.addEventListener("pointercancel", endDrag);
+        seek.addEventListener("touchstart", beginDrag, { passive: true });
+        seek.addEventListener("touchend", endDrag);
+        seek.addEventListener("mousedown", beginDrag);
+        seek.addEventListener("mouseup", endDrag);
+        seek.addEventListener("input", function () {
+          var s = state.song;
+          if (!s || !s.synced) return;
+          var v = clamp(parseFloat(seek.value) || 0, 0, s.duration);
+          state.elapsed = v;
+          if (state.playing) state.playStart = performance.now() - v * 1000;
+          state.lastUiSec = -1;
+          updateActive(true);
+          updateTimeUI(true);
+        });
+        seek.addEventListener("change", function () {
+          state.draggingSeek = false;
+          if (state.song && state.song.synced) {
+            state.elapsed = clamp(parseFloat(seek.value) || 0, 0, state.song.duration);
+            if (state.playing) state.playStart = performance.now() - state.elapsed * 1000;
+            state.lastUiSec = -1;
+            updateActive(true);
+            updateTimeUI(true);
+          }
+        });
+
+        // 사용자가 가사 영역을 직접 스크롤하면 잠시 자동 스크롤을 멈춤
+        ["wheel", "touchmove"].forEach(function (ev) {
+          $("lyricsBox").addEventListener(ev, function () {
+            state.userScrollUntil = Date.now() + 5000;
+          }, { passive: true });
+        });
+
+        document.addEventListener("keydown", function (e) {
+          var t = e.target;
+          if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "BUTTON" || t.isContentEditable)) return;
+          if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+          else if (e.code === "ArrowRight") seekBy(5);
+          else if (e.code === "ArrowLeft") seekBy(-5);
+        });
+
+        requestAnimationFrame(tick);
+
+        // 백그라운드 탭에서는 자동 연동 일시정지 (무료 크레딧 보호)
+        document.addEventListener("visibilitychange", function () {
+          if (!state.tesla.auto) return;
+          if (document.hidden) {
+            stopTeslaTimer();
+          } else if (!state.tesla.timer) {
+            startTeslaTimer(true);
+          }
+        });
+
+        // 주소 파라미터 지원: ?id=13146760 또는 ?q=폴킴 사랑하는 당신께
+        var params = new URLSearchParams(location.search);
+        var id = params.get("id");
+        var q = params.get("q");
+
+        // Tesla OAuth 리다이렉트 복귀: ?code=...&state=... (또는 ?error=...)
+        var oauthCode = params.get("code");
+        var oauthStateParam = params.get("state");
+        var oauthError = params.get("error");
+        var oauthErrorDesc = params.get("error_description");
+        if (oauthCode) {
+          handleTeslaCallback(oauthCode, oauthStateParam || "");
+        } else if (oauthError) {
+          $("teslaPanel").open = true;
+          setTeslaMsg("Tesla 로그인이 취소됐거나 거부됐어요 (" + oauthError + (oauthErrorDesc ? ": " + oauthErrorDesc : "") + ").", true);
+          cleanTeslaCallbackUrl();
+        }
+
+        if (id) {
+          openSongById({ id: id });
+        } else if (q) {
+          $("searchInput").value = q;
+          doSearch(q, { autoPick: true });
+        }
+
+        initTeslaAutoRestore();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

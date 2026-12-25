@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🚗 모델Y 드라이브 홈</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --surface: #151a23;
+      --surface-hover: #1c222e;
+      --border: #252c3b;
+      --text: #f3f5f8;
+      --muted: #98a2b3;
+      --accent-radio: #ff5a36;
+      --accent-econ: #06b6d4;
+      --accent-yt1: #3b82f6;
+      --accent-yt2: #f59e0b;
+      --accent-yt3: #10b981;
+      --accent-netflix: #e50914;
+      --accent-map: #8b5cf6;
+      --accent-lyrics: #f472b6;
+      --radius: 20px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f6f9;
+        --surface: #ffffff;
+        --surface-hover: #f9fafb;
+        --border: #e2e8f0;
+        --text: #111827;
+        --muted: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      min-height: 100dvh;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff5a36, #ff8a36);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(255, 90, 54, 0.25);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: "Do Hyeon", Pretendard, sans-serif;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .clock-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      margin: 28px 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .wrap {
+        padding: 32px 28px calc(44px + env(safe-area-inset-bottom));
+      }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      min-height: 164px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.compact {
+      min-height: 132px;
+      gap: 12px;
+    }
+
+    .card.featured {
+      border-color: rgba(244, 114, 182, 0.45);
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.13), rgba(244, 114, 182, 0) 58%), var(--surface);
+      box-shadow: 0 10px 30px rgba(244, 114, 182, 0.08);
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .card:active {
+      transform: scale(0.985);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .tag-radio {
+      background: rgba(255, 90, 54, 0.14);
+      color: var(--accent-radio);
+    }
+
+    .tag-econ {
+      background: rgba(6, 182, 212, 0.14);
+      color: var(--accent-econ);
+    }
+
+    .tag-yt1 {
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent-yt1);
+    }
+
+    .tag-yt2 {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-yt2);
+    }
+
+    .tag-yt3 {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-yt3);
+    }
+
+    .tag-netflix {
+      background: rgba(229, 9, 20, 0.16);
+      color: var(--accent-netflix);
+    }
+
+    .tag-map {
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--accent-map);
+    }
+
+    .tag-lyrics {
+      background: rgba(244, 114, 182, 0.16);
+      color: var(--accent-lyrics);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .play-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-body h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .card-body p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card-foot strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+            <circle cx="12" cy="12" r="2" fill="#ffffff" />
+            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+            <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">모델Y 드라이브 홈</h1>
+          <p class="brand-sub">원하는 채널이나 장소를 누르면 바로 열립니다</p>
+        </div>
+      </div>
+      <div class="clock-pill" id="lastPicked">7개 바로가기</div>
+    </header>
+
+    <h2 class="section-title">라디오 · 경제 · 음악</h2>
+    <main class="grid">
+      <a class="card featured" href="lyrics.html" data-name="싱크 가사 (LRCLIB)">
+        <div class="card-top">
+          <span class="tag tag-lyrics">🎤 싱크 가사 · LRCLIB</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>싱크 가사 (LRCLIB)</h2>
+          <p>듣는 노래 가사를 시간에 맞춰 크게 보여줘요. 가수·제목을 검색해 바로 켜세요.</p>
+        </div>
+        <div class="card-foot">
+          <span>무료 · 시간 싱크 가사</span>
+          <strong>바로 열기 →</strong>
+        </div>
+      </a>
+
+      <a class="card" href="https://miniwebapp.imbc.com" data-name="MBC 스마트라디오 mini">
+        <div class="card-top">
+          <span class="tag tag-radio"><span class="dot-live"></span>실시간 라디오</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>MBC 스마트라디오 mini</h2>
+          <p>FM4U·표준FM 실시간 생방송을 웹에서 바로 들을 수 있어요.</p>
+        </div>
+        <div class="card-foot">
+          <span>miniwebapp.imbc.com</span>
+          <strong>바로 켜기 →</strong>
+        </div>
+      </a>
+
+      <a class="card" href="https://miniwebapp.imbc.com/index?service=podcast&program=1000671100000100000" data-name="손에 잡히는 경제">
+        <div class="card-top">
+          <span class="tag tag-econ">경제 라디오 · 다시듣기</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>이진우의 손에 잡히는 경제</h2>
+          <p>손경제·손경제 플러스 최신 방송을 바로 골라 들을 수 있어요.</p>
+        </div>
+        <div class="card-foot">
+          <span>MBC 팟캐스트</span>
+          <strong>바로 듣기 →</strong>
+        </div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/watch?v=GGyRk5Sm0SY" data-name="90~2000년대 인기 가요 110곡">
+        <div class="card-top">
+          <span class="tag tag-yt1">유튜브 · 110곡</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>90~2000년대 인기 가요 110곡</h2>
+          <p>장거리 주행에 맞춰 쭉 틀어 두기 좋은 대표 가요 모음</p>
+        </div>
+        <div class="card-foot">
+          <span>YouTube 연속 재생</span>
+          <strong>바로 켜기 →</strong>
+        </div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/watch?v=watc7rQR2qc" data-name="8090 발라드 명곡 40곡">
+        <div class="card-top">
+          <span class="tag tag-yt2">유튜브 · 약 2시간 50분</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>8090 발라드 명곡 40곡</h2>
+          <p>잔잔하게 드라이브할 때 듣기 좋은 8090 발라드 모음</p>
+        </div>
+        <div class="card-foot">
+          <span>YouTube 연속 재생</span>
+          <strong>바로 켜기 →</strong>
+        </div>
+      </a>
+
+      <a class="card" href="https://www.youtube.com/watch?v=VwVrzo2uhco" data-name="TBS DJ SHOW 9595 · 시티팝">
+        <div class="card-top">
+          <span class="tag tag-yt3">유튜브 · 1시간 35분</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>시티팝 선곡 (Feat. 하세가와 요헤이)</h2>
+          <p>밤 드라이브에 어울리는 TBS 라디오 시티팝 특집 방송</p>
+        </div>
+        <div class="card-foot">
+          <span>YouTube 재생</span>
+          <strong>바로 켜기 →</strong>
+        </div>
+      </a>
+    </main>
+
+    <h2 class="section-title">영상 · OTT</h2>
+    <section class="grid">
+      <a class="card compact" href="https://www.netflix.com" data-name="넷플릭스">
+        <div class="card-top">
+          <span class="tag tag-netflix">OTT</span>
+          <span class="play-circle" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="card-body">
+          <h2>넷플릭스 (Netflix)</h2>
+          <p>정차·충전 중 바로 실행하기</p>
+        </div>
+        <div class="card-foot">
+          <span>netflix.com</span>
+          <strong>열기 →</strong>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      테슬라 브라우저에서 뒤로 가기(◀)를 누르면 이 화면으로 바로 돌아옵니다.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var el = document.getElementById("lastPicked");
+      try {
+        var last = localStorage.getItem("last_channel");
+        if (last) {
+          el.textContent = "최근: " + last;
+        }
+      } catch (e) {}
+
+      var cards = document.querySelectorAll(".card");
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].addEventListener("click", function () {
+          var name = this.getAttribute("data-name");
+          try {
+            localStorage.setItem("last_channel", name);
+            el.textContent = "최근: " + name;
+          } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
